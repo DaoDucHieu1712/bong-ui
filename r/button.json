@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "button",
+  "description": "shadcn/ui button (Base UI) — style Fluent của BongUI",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "class-variance-authority@^0.7.1"
+  ],
+  "registryDependencies": [
+    "@bong/utils",
+    "@bong/fluent-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/button.tsx",
+      "content": "// Sinh từ shadcn/ui (Base UI) @e6e247e + style \"fluent\" bởi scripts/shadcn-sync.mjs — trong repo BongUI đừng sửa tay:\n// đổi giao diện ở registry/style-fluent.css rồi chạy `npm run ui:sync`. Trong dự án đã `shadcn add` thì file là của bạn, sửa thoải mái.\nimport { Button as ButtonPrimitive } from \"@base-ui/react/button\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nconst buttonVariants = cva(\n  \"rounded-md border border-transparent bg-clip-padding text-sm font-semibold outline-none focus-visible:ring-fluent aria-invalid:border-destructive [&_svg:not([class*='size-'])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-primary text-primary-foreground hover:bg-brand-hover active:bg-brand-pressed\",\n        outline: \"border-stroke bg-background text-foreground hover:border-stroke-hover hover:bg-hover active:bg-pressed aria-expanded:bg-pressed\",\n        secondary: \"bg-secondary text-secondary-foreground hover:bg-hover active:bg-pressed aria-expanded:bg-pressed\",\n        ghost: \"text-foreground hover:bg-hover active:bg-pressed aria-expanded:bg-pressed\",\n        destructive: \"bg-destructive text-fg-on-status hover:bg-danger-hover active:bg-danger-pressed\",\n        link: \"text-brand-fg underline-offset-4 hover:underline\",\n      },\n      size: {\n        default: \"h-ctl-md gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 [&_svg:not([class*='size-'])]:size-5\",\n        xs: \"h-6 gap-1 rounded-md px-2 text-xs [&_svg:not([class*='size-'])]:size-3\",\n        sm: \"h-ctl-sm gap-1 rounded-md px-2 text-xs [&_svg:not([class*='size-'])]:size-4\",\n        lg: \"h-ctl-lg gap-1.5 px-4 text-base [&_svg:not([class*='size-'])]:size-6\",\n        icon: \"size-ctl-md [&_svg:not([class*='size-'])]:size-5\",\n        \"icon-xs\": \"size-6 rounded-md [&_svg:not([class*='size-'])]:size-3\",\n        \"icon-sm\": \"size-ctl-sm rounded-md [&_svg:not([class*='size-'])]:size-4\",\n        \"icon-lg\": \"size-ctl-lg [&_svg:not([class*='size-'])]:size-6\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"default\",\n    },\n  }\n)\n\nfunction Button({\n  className,\n  variant = \"default\",\n  size = \"default\",\n  ...props\n}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {\n  return (\n    <ButtonPrimitive\n      data-slot=\"button\"\n      className={cn(buttonVariants({ variant, size, className }))}\n      {...props}\n    />\n  )\n}\n\nexport { Button, buttonVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
