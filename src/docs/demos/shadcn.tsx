@@ -37,7 +37,7 @@ export function ShadcnDemo() {
         title="Cài vào dự án (shadcn registry @bong)"
         desc="Mã nguồn được chép vào dự án của bạn — sửa trực tiếp như mọi component shadcn."
         code={`// components.json
-"registries": { "@bong": "https://<máy-chủ-nội-bộ>/r/{name}.json" }
+"registries": { "@bong": "https://daoduchieu1712.github.io/bong-ui/r/{name}.json" }
 
 npx shadcn@latest add @bong/fluent-theme      # token Fluent + biến shadcn
 npx shadcn@latest add @bong/button @bong/dialog # từng control shadcn style Fluent

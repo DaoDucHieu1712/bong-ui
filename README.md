@@ -33,12 +33,14 @@ src/bong-ui/              BongUI: Button, Dialog, Tabs, Menu… là lớp API m�
 
 ## Dùng trong dự án khác
 
-**Cách 1 — shadcn registry `@bong` (khuyên dùng):** đặt thư mục `public/r` (sinh bởi `npm run registry:build`) lên một máy chủ tĩnh nội bộ, rồi trong dự án:
+**Cách 1 — shadcn registry `@bong` (khuyên dùng):** registry được GitHub Pages host tự động mỗi lần push vào `main` (`.github/workflows/pages.yml`). Trong dự án:
 
 ```jsonc
 // components.json
-"registries": { "@bong": "https://<máy-chủ-nội-bộ>/r/{name}.json" }
+"registries": { "@bong": "https://daoduchieu1712.github.io/bong-ui/r/{name}.json" }
 ```
+
+Muốn host nội bộ thì đặt thư mục `public/r` (sinh bởi `npm run registry:build`) lên máy chủ tĩnh bất kỳ và đổi URL tương ứng. Trang docs: https://daoduchieu1712.github.io/bong-ui/
 
 ```bash
 npx shadcn@latest add @bong/fluent-theme        # token + biến shadcn + CSS dùng chung
