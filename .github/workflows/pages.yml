@@ -1,7 +1,7 @@
 # Đưa trang docs + shadcn registry @bong lên GitHub Pages mỗi lần push vào main.
 #   Docs:     https://daoduchieu1712.github.io/bong-ui/
 #   Registry: https://daoduchieu1712.github.io/bong-ui/r/{name}.json
-# Cần bật 1 lần: Settings → Pages → Build and deployment → Source: GitHub Actions.
+# Cách triển khai: ghi đè nhánh gh-pages (GitHub tự bật Pages từ nhánh này, không cần vào Settings).
 name: pages
 on:
   push:
@@ -9,16 +9,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -27,21 +25,16 @@ jobs:
       - run: npm ci
       - run: npm run build            # docs 1 file → dist/index.html
       - run: npm run registry:build   # registry → public/r
-      - name: Ghép site
+      - name: Đẩy lên nhánh gh-pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p _site
           cp dist/index.html _site/index.html
           cp -r public/r _site/r
           touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: _site }
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          cd _site
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Docs + registry @bong từ ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
