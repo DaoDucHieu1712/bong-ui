@@ -1,0 +1,170 @@
+/* =========================================================
+   BongUI × Tailwind CSS v4
+   Dùng trong app:
+     @import "tailwindcss";
+     @import "./bong-ui/styles/tailwind.css";
+   Mọi token trỏ về biến --bong-* (tokens.css) → đổi theme lúc runtime vẫn được.
+   ========================================================= */
+@import './tokens.css';
+@import './shadcn.css';
+
+/* dark: áp dụng khi theme tối (BongProvider đặt data-bong-theme) */
+@custom-variant dark (&:where([data-bong-theme='dark'], [data-bong-theme='dark'] *));
+@custom-variant hc (&:where([data-bong-theme='high-contrast'], [data-bong-theme='high-contrast'] *));
+
+@theme inline {
+  /* ── Màu ── bg-brand, text-fg-2, border-stroke, bg-danger-bg … */
+  --color-brand: var(--bong-brand);
+  --color-brand-hover: var(--bong-brand-hover);
+  --color-brand-pressed: var(--bong-brand-pressed);
+  --color-brand-subtle: var(--bong-brand-subtle);
+  --color-brand-subtle-2: var(--bong-brand-subtle-2);
+  --color-brand-fg: var(--bong-brand-fg);
+
+  --color-fg: var(--bong-fg);
+  --color-fg-2: var(--bong-fg-2);
+  --color-fg-3: var(--bong-fg-3);
+  --color-fg-4: var(--bong-fg-4);
+  --color-fg-disabled: var(--bong-fg-disabled);
+  --color-fg-on-brand: var(--bong-fg-on-brand);
+  --color-fg-on-status: var(--bong-fg-on-status);
+
+  --color-surface: var(--bong-bg);
+  --color-surface-2: var(--bong-bg-2);
+  --color-surface-3: var(--bong-bg-3);
+  --color-surface-4: var(--bong-bg-4);
+  --color-hover: var(--bong-bg-hover);
+  --color-pressed: var(--bong-bg-pressed);
+  --color-selected: var(--bong-bg-selected);
+  --color-disabled: var(--bong-bg-disabled);
+  --color-canvas: var(--bong-bg-canvas);
+  --color-inverted: var(--bong-bg-inverted);
+  --color-fg-inverted: var(--bong-fg-inverted);
+  --color-highlight: var(--bong-highlight);
+  --color-flash: var(--bong-flash);
+  --color-orange: var(--bong-orange);
+  --color-marigold: var(--bong-marigold);
+  --color-scrim: var(--bong-scrim);
+  --spacing-ctl-sm: var(--bong-h-sm);
+  --spacing-ctl-md: var(--bong-h-md);
+  --spacing-ctl-lg: var(--bong-h-lg);
+
+  --color-stroke: var(--bong-stroke);
+  --color-stroke-hover: var(--bong-stroke-hover);
+  --color-stroke-pressed: var(--bong-stroke-pressed);
+  --color-stroke-2: var(--bong-stroke-2);
+  --color-stroke-3: var(--bong-stroke-3);
+  --color-stroke-accessible: var(--bong-stroke-accessible);
+  --color-stroke-disabled: var(--bong-stroke-disabled);
+
+  --color-danger: var(--bong-danger);
+  --color-danger-hover: var(--bong-danger-hover);
+  --color-danger-pressed: var(--bong-danger-pressed);
+  --color-danger-bg: var(--bong-danger-bg);
+  --color-danger-stroke: var(--bong-danger-stroke);
+  --color-success: var(--bong-success);
+  --color-success-bg: var(--bong-success-bg);
+  --color-success-stroke: var(--bong-success-stroke);
+  --color-warning: var(--bong-warning);
+  --color-warning-bg: var(--bong-warning-bg);
+  --color-warning-stroke: var(--bong-warning-stroke);
+  --color-severe: var(--bong-severe);
+  --color-focus: var(--bong-focus);
+
+  /* ── Bo góc ── rounded-sm(2) rounded(4) rounded-lg(8) rounded-xl(12) */
+  --radius-sm: var(--bong-radius-sm);
+  --radius: var(--bong-radius);
+  --radius-md: var(--bong-radius);
+  --radius-lg: var(--bong-radius-lg);
+  --radius-xl: var(--bong-radius-xl);
+
+  /* ── Đổ bóng Fluent ── shadow-2 … shadow-64 */
+  --shadow-2: var(--bong-shadow-2);
+  --shadow-4: var(--bong-shadow-4);
+  --shadow-8: var(--bong-shadow-8);
+  --shadow-16: var(--bong-shadow-16);
+  --shadow-28: var(--bong-shadow-28);
+  --shadow-64: var(--bong-shadow-64);
+
+  /* ── Chữ ── font-sans, text-100 … text-700 (kèm line-height) */
+  --font-sans: var(--bong-font);
+  --font-mono: var(--bong-font-mono);
+  --text-100: var(--bong-fs-100);
+  --text-200: var(--bong-fs-200);
+  --text-200--line-height: var(--bong-lh-200);
+  --text-300: var(--bong-fs-300);
+  --text-300--line-height: var(--bong-lh-300);
+  --text-400: var(--bong-fs-400);
+  --text-400--line-height: var(--bong-lh-400);
+  --text-500: var(--bong-fs-500);
+  --text-500--line-height: var(--bong-lh-500);
+  --text-600: var(--bong-fs-600);
+  --text-600--line-height: var(--bong-lh-600);
+  --text-700: var(--bong-fs-700);
+  --text-700--line-height: 36px;
+
+  /* ── Chuyển động ── ease-fluent, ease-decel, duration-fast … */
+  --ease-fluent: var(--bong-ease);
+  --ease-decel: var(--bong-ease-decel);
+  --ease-accel: var(--bong-ease-accel);
+
+  /* ── Animation dùng chung ── */
+  --animate-pop-in: bong-pop-in 0.2s var(--bong-ease-decel);
+  --animate-fade-in: bong-fade-in 0.2s var(--bong-ease-decel);
+  --animate-flash: bong-flash 1.2s ease-out;
+  --animate-progress: bong-progress-ind 1.5s infinite;
+  --animate-skeleton-wave: bong-skel-wave 1.6s linear infinite;
+  --animate-skeleton-pulse: bong-skel-pulse 1.6s ease-in-out infinite;
+  --animate-slide-in-end: bong-slide-in-end 0.3s var(--bong-ease-decel);
+  --animate-slide-in-start: bong-slide-in-start 0.3s var(--bong-ease-decel);
+  --animate-slide-in-bottom: bong-slide-in-bottom 0.3s var(--bong-ease-decel);
+  --animate-dialog-in: bong-dialog-in 0.2s var(--bong-ease-decel);
+}
+@keyframes bong-progress-ind { from { left: -33%; } to { left: 100%; } }
+@keyframes bong-skel-wave { from { background-position: 100% 0; } to { background-position: -200% 0; } }
+@keyframes bong-skel-pulse { 50% { opacity: 0.5; } }
+@keyframes bong-slide-in-end { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes bong-slide-in-start { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes bong-slide-in-bottom { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes bong-dialog-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+
+@keyframes bong-pop-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bong-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes bong-flash {
+  0% { background-color: #fff4ce; }
+  100% { background-color: transparent; }
+}
+
+/* Focus ring Fluent: focus-visible:ring-fluent */
+@utility ring-fluent {
+  outline: 2px solid var(--bong-focus);
+  outline-offset: -2px;
+}
+/* Vạch nhấn brand dưới input khi focus (đặc trưng Fluent) */
+@utility underline-fluent {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: -1px;
+    bottom: -1px;
+    height: 2px;
+    border-bottom-left-radius: var(--bong-radius);
+    border-bottom-right-radius: var(--bong-radius);
+    background: var(--bong-brand);
+    transform: scaleX(0);
+    transition: transform var(--bong-duration) var(--bong-ease-decel);
+    pointer-events: none;
+  }
+  &:focus-within::after { transform: scaleX(1); }
+}
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #c7c7c7 transparent;
+}

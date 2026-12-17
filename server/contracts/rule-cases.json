@@ -1,0 +1,141 @@
+{
+  "$comment": "Ca kiểm thử chung client ↔ server. expected sinh từ client (UPDATE_CONTRACT=1); C# phải ra đúng như vậy.",
+  "cases": [
+    {
+      "field": "title",
+      "value": "",
+      "expected": {
+        "vi-VN": "Tên rủi ro là bắt buộc",
+        "en-US": "Tên rủi ro is required"
+      }
+    },
+    {
+      "field": "title",
+      "value": "   ",
+      "expected": {
+        "vi-VN": "Tên rủi ro là bắt buộc",
+        "en-US": "Tên rủi ro is required"
+      }
+    },
+    {
+      "field": "title",
+      "value": "Ngắn",
+      "expected": {
+        "vi-VN": "Tên rủi ro cần ít nhất 10 ký tự",
+        "en-US": "Tên rủi ro needs at least 10 characters"
+      }
+    },
+    {
+      "field": "title",
+      "value": "Gián đoạn core banking",
+      "expected": {
+        "vi-VN": null,
+        "en-US": null
+      }
+    },
+    {
+      "field": "likelihood",
+      "value": 0,
+      "expected": {
+        "vi-VN": "Khả năng xảy ra tối thiểu 1",
+        "en-US": "Khả năng xảy ra must be at least 1"
+      }
+    },
+    {
+      "field": "likelihood",
+      "value": 6,
+      "expected": {
+        "vi-VN": "Khả năng xảy ra tối đa 5",
+        "en-US": "Khả năng xảy ra must be at most 5"
+      }
+    },
+    {
+      "field": "likelihood",
+      "value": 3,
+      "expected": {
+        "vi-VN": null,
+        "en-US": null
+      }
+    },
+    {
+      "field": "loss",
+      "value": -1000000,
+      "expected": {
+        "vi-VN": "Tổn thất ước tính tối thiểu 0",
+        "en-US": "Tổn thất ước tính must be at least 0"
+      }
+    },
+    {
+      "field": "loss",
+      "value": null,
+      "expected": {
+        "vi-VN": null,
+        "en-US": null
+      }
+    },
+    {
+      "field": "ownerEmail",
+      "value": "an@bank",
+      "expected": {
+        "vi-VN": "Email không hợp lệ",
+        "en-US": "Invalid email address"
+      }
+    },
+    {
+      "field": "ownerEmail",
+      "value": "an.nv@bank.vn",
+      "expected": {
+        "vi-VN": null,
+        "en-US": null
+      }
+    },
+    {
+      "field": "ownerPhone",
+      "value": "0912 345 678",
+      "expected": {
+        "vi-VN": null,
+        "en-US": null
+      }
+    },
+    {
+      "field": "ownerPhone",
+      "value": "0212345678",
+      "expected": {
+        "vi-VN": "Số điện thoại không hợp lệ (10 số, bắt đầu 03/05/07/08/09)",
+        "en-US": "Invalid Vietnamese phone number (10 digits, starting 03/05/07/08/09)"
+      }
+    },
+    {
+      "field": "ownerPhone",
+      "value": "",
+      "expected": {
+        "vi-VN": null,
+        "en-US": null
+      }
+    },
+    {
+      "field": "plan",
+      "value": "Làm ngay",
+      "expected": {
+        "vi-VN": "Kế hoạch xử lý cần ít nhất 20 ký tự",
+        "en-US": "Kế hoạch xử lý needs at least 20 characters"
+      }
+    },
+    {
+      "field": "code",
+      "value": "td-0042",
+      "expected": {
+        "vi-VN": "Mã dạng AA-0000, vd. TD-0042",
+        "en-US": "Mã dạng AA-0000, vd. TD-0042"
+      }
+    },
+    {
+      "field": "code",
+      "value": "TD-0042",
+      "expected": {
+        "vi-VN": null,
+        "en-US": null
+      }
+    }
+  ]
+}

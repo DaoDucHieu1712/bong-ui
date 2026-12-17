@@ -1,0 +1,27 @@
+{
+  "$comment": "Quy tắc dùng chung client (BongForm / useBongForm) ↔ server (ContractValidator). Sửa ở đây, cả hai bên cùng đổi.",
+  "labels": {
+    "title": "Tên rủi ro",
+    "dept": "Đơn vị",
+    "detected": "Ngày phát hiện",
+    "likelihood": "Khả năng xảy ra",
+    "impact": "Mức ảnh hưởng",
+    "loss": "Tổn thất ước tính",
+    "ownerEmail": "Email người phụ trách",
+    "ownerPhone": "Điện thoại",
+    "plan": "Kế hoạch xử lý",
+    "code": "Mã rủi ro"
+  },
+  "rules": {
+    "title": [{ "type": "required" }, { "type": "minLength", "value": 10 }, { "type": "maxLength", "value": 200 }],
+    "dept": [{ "type": "required" }],
+    "detected": [{ "type": "required" }],
+    "likelihood": [{ "type": "required" }, { "type": "min", "value": 1 }, { "type": "max", "value": 5 }],
+    "impact": [{ "type": "required" }, { "type": "min", "value": 1 }, { "type": "max", "value": 5 }],
+    "loss": [{ "type": "min", "value": 0 }],
+    "ownerEmail": [{ "type": "required" }, { "type": "email" }],
+    "ownerPhone": [{ "type": "phoneVN" }],
+    "plan": [{ "type": "required" }, { "type": "minLength", "value": 20 }],
+    "code": [{ "type": "required" }, { "type": "pattern", "value": "^[A-Z]{2}-\\d{4}$", "message": "Mã dạng AA-0000, vd. TD-0042" }]
+  }
+}

@@ -1,0 +1,5 @@
+/* Bản CSS dựng sẵn cho app KHÔNG dùng Tailwind — gồm preflight (reset) của Tailwind */
+@import 'tailwindcss' source(none);
+@import '../src/bong-ui/styles/tailwind.css';
+@source '../src/bong-ui';
+@source '../src/components/ui';

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-lib/
+*.tgz
+*.tsbuildinfo
+tests/e2e/actual/
+tests/e2e/actual-*/
+tests/e2e/diff/
+tests/e2e/diff-*/
+__pycache__/
+.env
+.env.*
+.DS_Store
+# .NET
+server/**/bin/
+server/**/obj/

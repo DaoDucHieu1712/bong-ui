@@ -1,0 +1,92 @@
+/* =========================================================
+   Cầu nối shadcn/ui ↔ BongUI
+   Biến chuẩn của shadcn (--background, --primary, --ring…) trỏ về token --bong-*,
+   nên component shadcn (của BongUI hay của bên thứ ba thêm bằng `shadcn add`) đổi theme / mật độ theo BongProvider.
+   ========================================================= */
+@import 'tw-animate-css';
+@import './shadcn-base.css';
+
+:root {
+  --background: var(--bong-bg);
+  --foreground: var(--bong-fg);
+  --card: var(--bong-bg);
+  --card-foreground: var(--bong-fg);
+  --popover: var(--bong-bg);
+  --popover-foreground: var(--bong-fg);
+  --primary: var(--bong-brand);
+  --primary-foreground: var(--bong-fg-on-brand);
+  --secondary: var(--bong-bg-3);
+  --secondary-foreground: var(--bong-fg);
+  --muted: var(--bong-bg-3);
+  --muted-foreground: var(--bong-fg-3);
+  --accent: var(--bong-bg-hover);
+  --accent-foreground: var(--bong-fg);
+  --destructive: var(--bong-danger);
+  --destructive-foreground: var(--bong-fg-on-status);
+  --border: var(--bong-stroke-2);
+  --input: var(--bong-stroke);
+  --ring: var(--bong-brand);
+  --chart-1: var(--bong-series-1);
+  --chart-2: var(--bong-series-2);
+  --chart-3: var(--bong-series-3);
+  --chart-4: var(--bong-series-4);
+  --chart-5: var(--bong-series-5);
+  --sidebar: var(--bong-bg-2);
+  --sidebar-foreground: var(--bong-fg);
+  --sidebar-primary: var(--bong-brand);
+  --sidebar-primary-foreground: var(--bong-fg-on-brand);
+  --sidebar-accent: var(--bong-bg-hover);
+  --sidebar-accent-foreground: var(--bong-fg);
+  --sidebar-border: var(--bong-stroke-2);
+  --sidebar-ring: var(--bong-brand);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* shadcn giả định mọi viền mặc định là --border; chỉ áp cho phần tử của shadcn (có data-slot) để không đụng control cũ */
+@layer base {
+  :where([data-slot]),
+  :where([data-slot]) *,
+  :where([data-slot])::before,
+  :where([data-slot])::after {
+    border-color: var(--border);
+  }
+}
+
+/* Drawer kiểu inline (không chặn trang): ẩn nền mờ của Sheet */
+[data-slot='sheet-overlay']:has(+ [data-slot='sheet-content'][data-inline]) {
+  display: none;
+}

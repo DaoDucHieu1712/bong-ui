@@ -1,0 +1,356 @@
+/* =========================================================
+   BongUI — design tokens (Outlook / Fluent 2 style)
+   Import 1 lần ở main.ts:  import '@/bong-ui/styles/tokens.css'
+   Đổi theme: override các biến này trong :root hoặc 1 class cha.
+   ========================================================= */
+:root {
+  /* Brand */
+  --bong-brand: #0f6cbd;
+  --bong-brand-hover: #115ea3;
+  --bong-brand-pressed: #0c3b5e;
+  --bong-brand-subtle: #ebf3fc;
+  --bong-brand-subtle-2: #cfe4fa;
+  --bong-brand-fg: #0f6cbd;
+  --bong-brand-fg-hover: #115ea3;
+
+  /* Neutral foreground */
+  --bong-fg: #242424;
+  --bong-fg-2: #424242;
+  --bong-fg-3: #616161;
+  --bong-fg-4: #707070;
+  --bong-fg-disabled: #bdbdbd;
+  --bong-fg-on-brand: #ffffff;
+
+  /* Neutral background */
+  --bong-bg: #ffffff;
+  --bong-bg-2: #fafafa;
+  --bong-bg-3: #f5f5f5;
+  --bong-bg-4: #f0f0f0;
+  --bong-bg-hover: #f5f5f5;
+  --bong-bg-pressed: #e0e0e0;
+  --bong-bg-selected: #ebebeb;
+  --bong-bg-disabled: #f0f0f0;
+  --bong-bg-canvas: #f5f5f5;
+  --bong-bg-inverted: #292929;
+  --bong-fg-inverted: #ffffff;
+  --bong-highlight: #fff4ce;
+  --bong-flash: #fffbe6;
+  --bong-skeleton-shine: #e6e6e6;
+  --bong-orange: #f7630c;
+  --bong-marigold: #eaa300;
+  --bong-scrim: rgba(0, 0, 0, 0.4);
+
+  /* Stroke */
+  --bong-stroke: #d1d1d1;
+  --bong-stroke-hover: #c7c7c7;
+  --bong-stroke-pressed: #b3b3b3;
+  --bong-stroke-2: #e0e0e0;
+  --bong-stroke-3: #f0f0f0;
+  --bong-stroke-accessible: #616161;
+  --bong-stroke-disabled: #e0e0e0;
+
+  /* Status */
+  --bong-danger: #c50f1f;
+  --bong-danger-hover: #b10e1c;
+  --bong-danger-pressed: #960b18;
+  --bong-danger-bg: #fdf3f4;
+  --bong-danger-stroke: #eeacb2;
+  --bong-success: #107c10;
+  --bong-success-bg: #f1faf1;
+  --bong-success-stroke: #9fd89f;
+  --bong-warning: #bc4b09;
+  --bong-warning-bg: #fff9f5;
+  --bong-warning-stroke: #fdcfb4;
+  --bong-severe: #da3b01;
+  --bong-severe-fg: #b83301;
+  --bong-severe-bg: #fdf6f3;
+  --bong-severe-stroke: #f4bfab;
+  --bong-fg-on-status: #ffffff;
+  --bong-info-bg: #fafafa;
+  --bong-info-stroke: #e0e0e0;
+
+
+  /* Biểu đồ — bảng màu phân loại đã kiểm định (CVD, tương phản); thứ tự cố định */
+  --bong-series-1: #257de0; --bong-series-2: #f47230; --bong-series-3: #00b894; --bong-series-4: #f2a600;
+  --bong-series-5: #ee7fac; --bong-series-6: #008a17; --bong-series-7: #6a4ce2; --bong-series-8: #ec4647;
+  /* Thang tuần tự (độ lớn) — 1 sắc xanh, nhạt → đậm */
+  --bong-seq-1: #cce3fd; --bong-seq-2: #9dc8f7; --bong-seq-3: #6aabf1; --bong-seq-4: #338ced; --bong-seq-5: #2370cd; --bong-seq-6: #1757ac; --bong-seq-7: #0e3d7e;
+  --bong-chart-grid: #ebebeb;
+  /* Mức rủi ro (ma trận, ô heat) */
+  --bong-risk-1-bg: #dff6dd; --bong-risk-1-fg: #0e700e;
+  --bong-risk-2-bg: #fff4ce; --bong-risk-2-fg: #835b00;
+  --bong-risk-3-bg: #fde7d9; --bong-risk-3-fg: #b33316;
+  --bong-risk-4-bg: #fbd5d5; --bong-risk-4-fg: #a4262c;
+  --bong-risk-5-bg: #c50f1f; --bong-risk-5-fg: #ffffff;
+  /* chữ trên ô thang tuần tự: ô nhạt / ô đậm */
+  --bong-seq-text-lo: #242424;
+  --bong-seq-text-hi: #ffffff;
+
+  /* Kích thước control (đổi theo mật độ) */
+  --bong-h-sm: 24px;
+  --bong-h-md: 32px;
+  --bong-h-lg: 40px;
+
+  /* Radius */
+  --bong-radius-sm: 2px;
+  --bong-radius: 4px;
+  --bong-radius-lg: 8px;
+  --bong-radius-xl: 12px;
+  --bong-radius-circle: 9999px;
+
+  /* Elevation (Fluent shadows) */
+  --bong-shadow-2: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+  --bong-shadow-4: 0 0 2px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.14);
+  --bong-shadow-8: 0 0 2px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.14);
+  --bong-shadow-16: 0 0 2px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.14);
+  --bong-shadow-28: 0 0 8px rgba(0, 0, 0, 0.12), 0 14px 28px rgba(0, 0, 0, 0.14);
+  --bong-shadow-64: 0 0 8px rgba(0, 0, 0, 0.12), 0 32px 64px rgba(0, 0, 0, 0.14);
+
+  /* Typography */
+  --bong-font: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+  --bong-font-mono: Consolas, 'Courier New', Courier, monospace;
+  --bong-fs-100: 10px;
+  --bong-fs-200: 12px;
+  --bong-fs-300: 14px;
+  --bong-fs-400: 16px;
+  --bong-fs-500: 20px;
+  --bong-fs-600: 24px;
+  --bong-fs-700: 28px;
+  --bong-lh-200: 16px;
+  --bong-lh-300: 20px;
+  --bong-lh-400: 22px;
+  --bong-lh-500: 28px;
+  --bong-lh-600: 32px;
+
+  /* Motion */
+  --bong-duration-fast: 0.1s;
+  --bong-duration: 0.2s;
+  --bong-duration-slow: 0.3s;
+  --bong-ease: cubic-bezier(0.33, 0, 0.67, 1);
+  --bong-ease-decel: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --bong-ease-accel: cubic-bezier(0.9, 0.1, 1, 0.2);
+
+  /* Focus & layers */
+  --bong-focus: #000000;
+  --bong-focus-inner: #ffffff;
+  --bong-z-popover: 1150; /* trên dialog để Select / Menu mở được bên trong Dialog, Drawer */
+  --bong-z-drawer: 1050;
+  --bong-z-dialog: 1100;
+  --bong-z-toast: 1200;
+  --bong-z-tooltip: 1300;
+}
+
+/* Thêm class này vào <body> (hoặc root app) để có font + màu nền chuẩn */
+.bong-app {
+  margin: 0;
+  font-family: var(--bong-font);
+  font-size: var(--bong-fs-300);
+  line-height: var(--bong-lh-300);
+  color: var(--bong-fg);
+  background: var(--bong-bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography helpers (Fluent type ramp) */
+.bong-text-caption { font-size: var(--bong-fs-200); line-height: var(--bong-lh-200); color: var(--bong-fg-3); }
+.bong-text-body { font-size: var(--bong-fs-300); line-height: var(--bong-lh-300); }
+.bong-text-body-strong { font-size: var(--bong-fs-300); line-height: var(--bong-lh-300); font-weight: 600; }
+.bong-text-subtitle-2 { font-size: var(--bong-fs-400); line-height: var(--bong-lh-400); font-weight: 600; }
+.bong-text-subtitle-1 { font-size: var(--bong-fs-500); line-height: var(--bong-lh-500); font-weight: 600; }
+.bong-text-title-3 { font-size: var(--bong-fs-600); line-height: var(--bong-lh-600); font-weight: 600; }
+.bong-text-title-2 { font-size: var(--bong-fs-700); line-height: 36px; font-weight: 600; }
+
+/* Link */
+.bong-link {
+  color: var(--bong-brand-fg);
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+}
+.bong-link:hover { color: var(--bong-brand-fg-hover); text-decoration: underline; }
+
+/* Scrollbar mảnh kiểu Fluent */
+.bong-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #c7c7c7 transparent;
+}
+.bong-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.bong-scroll::-webkit-scrollbar-thumb { background: #c7c7c7; border-radius: 4px; border: 2px solid transparent; background-clip: padding-box; }
+.bong-scroll::-webkit-scrollbar-thumb:hover { background-color: #a3a3a3; }
+
+
+/* =========================================================
+   Theme tối — Fluent 2 webDarkTheme
+   ========================================================= */
+[data-bong-theme='dark'] {
+  color-scheme: dark;
+  --bong-brand: #115ea3;
+  --bong-brand-hover: #0f6cbd;
+  --bong-brand-pressed: #0c3b5e;
+  --bong-brand-subtle: #082338;
+  --bong-brand-subtle-2: #0c3b5e;
+  --bong-brand-fg: #62abf5;
+  --bong-brand-fg-hover: #62abf5;
+
+  --bong-fg: #ffffff;
+  --bong-fg-2: #d6d6d6;
+  --bong-fg-3: #adadad;
+  --bong-fg-4: #999999;
+  --bong-fg-disabled: #5c5c5c;
+  --bong-fg-on-brand: #ffffff;
+  --bong-fg-inverted: #242424;
+
+  --bong-bg: #292929;
+  --bong-bg-2: #1f1f1f;
+  --bong-bg-3: #141414;
+  --bong-bg-4: #333333;
+  --bong-bg-hover: #3d3d3d;
+  --bong-bg-pressed: #1f1f1f;
+  --bong-bg-selected: #383838;
+  --bong-bg-disabled: #141414;
+  --bong-bg-canvas: #141414;
+  --bong-bg-inverted: #f5f5f5;
+
+  --bong-stroke: #666666;
+  --bong-stroke-hover: #757575;
+  --bong-stroke-pressed: #6b6b6b;
+  --bong-stroke-2: #525252;
+  --bong-stroke-3: #3d3d3d;
+  --bong-stroke-accessible: #adadad;
+  --bong-stroke-disabled: #424242;
+
+  --bong-danger: #e37d80;
+  --bong-danger-hover: #ee8f93;
+  --bong-danger-pressed: #dc626d;
+  --bong-danger-bg: #3f1011;
+  --bong-danger-stroke: #6e0811;
+  --bong-success: #54b054;
+  --bong-success-bg: #052505;
+  --bong-success-stroke: #107c10;
+  --bong-warning: #faa06b;
+  --bong-warning-bg: #4a1e04;
+  --bong-warning-stroke: #8a3707;
+  --bong-severe: #f87528;
+  --bong-severe-fg: #f87528;
+  --bong-severe-bg: #4a1e04;
+  --bong-severe-stroke: #8a3707;
+  --bong-fg-on-status: #141414;
+  --bong-info-bg: #1f1f1f;
+  --bong-info-stroke: #525252;
+
+  --bong-highlight: #4a3b00;
+  --bong-flash: #3d3500;
+  --bong-skeleton-shine: #474747;
+  --bong-orange: #f87528;
+  --bong-marigold: #f2c661;
+  --bong-scrim: rgba(0, 0, 0, 0.6);
+  --bong-series-1: #338ced; --bong-series-2: #e76624; --bong-series-3: #00a888; --bong-series-4: #d28e05;
+  --bong-series-5: #e24d8b; --bong-series-6: #0aac23; --bong-series-7: #9887ef; --bong-series-8: #eb6263;
+  --bong-seq-1: #0e3d7e; --bong-seq-2: #1757ac; --bong-seq-3: #2370cd; --bong-seq-4: #338ced; --bong-seq-5: #6aabf1; --bong-seq-6: #9dc8f7; --bong-seq-7: #cce3fd;
+  --bong-chart-grid: #3d3d3d;
+  --bong-risk-1-bg: #052505; --bong-risk-1-fg: #54b054;
+  --bong-risk-2-bg: #3d3100; --bong-risk-2-fg: #f2c661;
+  --bong-risk-3-bg: #4a1e04; --bong-risk-3-fg: #faa06b;
+  --bong-risk-4-bg: #3f1011; --bong-risk-4-fg: #ee8f93;
+  --bong-risk-5-bg: #dc626d; --bong-risk-5-fg: #141414;
+  --bong-seq-text-lo: #ffffff;
+  --bong-seq-text-hi: #141414;
+
+  --bong-shadow-2: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
+  --bong-shadow-4: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
+  --bong-shadow-8: 0 0 2px rgba(0, 0, 0, 0.24), 0 4px 8px rgba(0, 0, 0, 0.28);
+  --bong-shadow-16: 0 0 2px rgba(0, 0, 0, 0.24), 0 8px 16px rgba(0, 0, 0, 0.28);
+  --bong-shadow-28: 0 0 8px rgba(0, 0, 0, 0.24), 0 14px 28px rgba(0, 0, 0, 0.28);
+  --bong-shadow-64: 0 0 8px rgba(0, 0, 0, 0.24), 0 32px 64px rgba(0, 0, 0, 0.28);
+}
+
+/* =========================================================
+   Tương phản cao — màu hệ thống, tự khớp Windows High Contrast
+   ========================================================= */
+[data-bong-theme='high-contrast'] {
+  color-scheme: dark;
+  --bong-brand: Highlight;
+  --bong-brand-hover: Highlight;
+  --bong-brand-pressed: Highlight;
+  --bong-brand-subtle: Canvas;
+  --bong-brand-subtle-2: Canvas;
+  --bong-brand-fg: LinkText;
+  --bong-brand-fg-hover: LinkText;
+  --bong-fg: CanvasText;
+  --bong-fg-2: CanvasText;
+  --bong-fg-3: CanvasText;
+  --bong-fg-4: CanvasText;
+  --bong-fg-disabled: GrayText;
+  --bong-fg-on-brand: HighlightText;
+  --bong-fg-inverted: Canvas;
+  --bong-bg: Canvas;
+  --bong-bg-2: Canvas;
+  --bong-bg-3: Canvas;
+  --bong-bg-4: Canvas;
+  --bong-bg-hover: Canvas;
+  --bong-bg-pressed: Canvas;
+  --bong-bg-selected: Highlight;
+  --bong-bg-disabled: Canvas;
+  --bong-bg-canvas: Canvas;
+  --bong-bg-inverted: CanvasText;
+  --bong-stroke: CanvasText;
+  --bong-stroke-hover: Highlight;
+  --bong-stroke-pressed: Highlight;
+  --bong-stroke-2: CanvasText;
+  --bong-stroke-3: CanvasText;
+  --bong-stroke-accessible: CanvasText;
+  --bong-stroke-disabled: GrayText;
+  --bong-danger: #ff6b6b;
+  --bong-danger-hover: #ff6b6b;
+  --bong-danger-pressed: #ff6b6b;
+  --bong-danger-bg: Canvas;
+  --bong-danger-stroke: #ff6b6b;
+  --bong-success: #3ff23f;
+  --bong-success-bg: Canvas;
+  --bong-success-stroke: #3ff23f;
+  --bong-warning: #ffff00;
+  --bong-warning-bg: Canvas;
+  --bong-warning-stroke: #ffff00;
+  --bong-severe: #ffff00;
+  --bong-severe-fg: #ffff00;
+  --bong-severe-bg: Canvas;
+  --bong-severe-stroke: #ffff00;
+  --bong-fg-on-status: Canvas;
+  --bong-info-bg: Canvas;
+  --bong-info-stroke: CanvasText;
+  --bong-highlight: Mark;
+  --bong-flash: Mark;
+  --bong-skeleton-shine: GrayText;
+  --bong-orange: #ffff00;
+  --bong-marigold: #ffff00;
+  --bong-focus: Highlight;
+  --bong-series-1: #338ced; --bong-series-2: #e76624; --bong-series-3: #00a888; --bong-series-4: #d28e05;
+  --bong-series-5: #e24d8b; --bong-series-6: #0aac23; --bong-series-7: #9887ef; --bong-series-8: #eb6263;
+  --bong-chart-grid: GrayText;
+  --bong-risk-1-bg: Canvas; --bong-risk-1-fg: CanvasText; --bong-risk-2-bg: Canvas; --bong-risk-2-fg: CanvasText;
+  --bong-risk-3-bg: Canvas; --bong-risk-3-fg: CanvasText; --bong-risk-4-bg: Canvas; --bong-risk-4-fg: CanvasText;
+  --bong-risk-5-bg: Highlight; --bong-risk-5-fg: HighlightText;
+  --bong-shadow-2: 0 0 0 1px CanvasText;
+  --bong-shadow-4: 0 0 0 1px CanvasText;
+  --bong-shadow-8: 0 0 0 1px CanvasText;
+  --bong-shadow-16: 0 0 0 1px CanvasText;
+  --bong-shadow-28: 0 0 0 2px CanvasText;
+  --bong-shadow-64: 0 0 0 2px CanvasText;
+}
+/* Mục đang chọn ở tương phản cao: chữ dùng HighlightText */
+[data-bong-theme='high-contrast'] [aria-selected='true'],
+[data-bong-theme='high-contrast'] [aria-current='page'] {
+  color: HighlightText;
+}
+
+/* =========================================================
+   Mật độ gọn — control thấp hơn cho màn hình dày dữ liệu
+   ========================================================= */
+[data-bong-density='compact'] {
+  --bong-h-sm: 20px;
+  --bong-h-md: 28px;
+  --bong-h-lg: 36px;
+}

@@ -1,0 +1,1727 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "bong",
+  "homepage": "https://github.com/DaoDucHieu1712",
+  "items": [
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "accordion",
+      "description": "shadcn/ui accordion (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/icons",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "alert-dialog",
+      "description": "shadcn/ui alert-dialog (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/button",
+        "@bong/portal",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "alert",
+      "description": "shadcn/ui alert (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "aspect-ratio",
+      "description": "shadcn/ui aspect-ratio (Base UI) — style Fluent của BongUI",
+      "dependencies": [],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "avatar",
+      "description": "shadcn/ui avatar (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "badge",
+      "description": "shadcn/ui badge (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "breadcrumb",
+      "description": "shadcn/ui breadcrumb (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/icons",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "button-group",
+      "description": "shadcn/ui button-group (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@bong/separator",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "button",
+      "description": "shadcn/ui button (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "card",
+      "description": "shadcn/ui card (Base UI) — style Fluent của BongUI",
+      "dependencies": [],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "checkbox",
+      "description": "shadcn/ui checkbox (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/icons",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "collapsible",
+      "description": "shadcn/ui collapsible (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "combobox",
+      "description": "shadcn/ui combobox (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/button",
+        "@bong/icons",
+        "@bong/input-group",
+        "@bong/portal",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "context-menu",
+      "description": "shadcn/ui context-menu (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/icons",
+        "@bong/portal",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "dialog",
+      "description": "shadcn/ui dialog (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/button",
+        "@bong/icons",
+        "@bong/portal",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "drawer",
+      "description": "shadcn/ui drawer (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "dropdown-menu",
+      "description": "shadcn/ui dropdown-menu (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/icons",
+        "@bong/portal",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "empty",
+      "description": "shadcn/ui empty (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "field",
+      "description": "shadcn/ui field (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@bong/label",
+        "@bong/separator",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "hover-card",
+      "description": "shadcn/ui hover-card (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icons",
+      "type": "registry:ui",
+      "title": "icons",
+      "description": "shadcn/ui icons (Base UI) — style Fluent của BongUI",
+      "dependencies": [],
+      "registryDependencies": [
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "input-group",
+      "description": "shadcn/ui input-group (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@bong/button",
+        "@bong/input",
+        "@bong/textarea",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "input",
+      "description": "shadcn/ui input (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "item",
+      "description": "shadcn/ui item (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@bong/separator",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "kbd",
+      "description": "shadcn/ui kbd (Base UI) — style Fluent của BongUI",
+      "dependencies": [],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "label",
+      "description": "shadcn/ui label (Base UI) — style Fluent của BongUI",
+      "dependencies": [],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "menubar",
+      "description": "shadcn/ui menubar (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/dropdown-menu",
+        "@bong/icons",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "native-select",
+      "description": "shadcn/ui native-select (Base UI) — style Fluent của BongUI",
+      "dependencies": [],
+      "registryDependencies": [
+        "@bong/icons",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "navigation-menu",
+      "description": "shadcn/ui navigation-menu (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@bong/icons",
+        "@bong/portal",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "pagination",
+      "description": "shadcn/ui pagination (Base UI) — style Fluent của BongUI",
+      "dependencies": [],
+      "registryDependencies": [
+        "@bong/button",
+        "@bong/icons",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "popover",
+      "description": "shadcn/ui popover (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/portal",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "progress",
+      "description": "shadcn/ui progress (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "radio-group",
+      "description": "shadcn/ui radio-group (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "scroll-area",
+      "description": "shadcn/ui scroll-area (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "select",
+      "description": "shadcn/ui select (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/icons",
+        "@bong/portal",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "separator",
+      "description": "shadcn/ui separator (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "sheet",
+      "description": "shadcn/ui sheet (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/button",
+        "@bong/icons",
+        "@bong/portal",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "skeleton",
+      "description": "shadcn/ui skeleton (Base UI) — style Fluent của BongUI",
+      "dependencies": [],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "slider",
+      "description": "shadcn/ui slider (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "spinner",
+      "description": "shadcn/ui spinner (Base UI) — style Fluent của BongUI",
+      "dependencies": [],
+      "registryDependencies": [
+        "@bong/icons",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "switch",
+      "description": "shadcn/ui switch (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "table",
+      "description": "shadcn/ui table (Base UI) — style Fluent của BongUI",
+      "dependencies": [],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "tabs",
+      "description": "shadcn/ui tabs (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "textarea",
+      "description": "shadcn/ui textarea (Base UI) — style Fluent của BongUI",
+      "dependencies": [],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "toast",
+      "description": "shadcn/ui toast (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/button",
+        "@bong/icons",
+        "@bong/portal",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "toggle-group",
+      "description": "shadcn/ui toggle-group (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@bong/toggle",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "toggle",
+      "description": "shadcn/ui toggle (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "tooltip",
+      "description": "shadcn/ui tooltip (Base UI) — style Fluent của BongUI",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@bong/portal",
+        "@bong/utils",
+        "@bong/fluent-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "files": [
+        {
+          "path": "src/hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn()",
+      "description": "cn() với tailwind-merge biết token của BongUI (text-300, shadow-16, h-ctl-md…)",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "portal",
+      "type": "registry:lib",
+      "title": "Portal container",
+      "description": "Context nơi gắn popup (BongProvider scope=\"local\")",
+      "files": [
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "fluent-theme",
+      "type": "registry:style",
+      "title": "Fluent theme",
+      "description": "Token Fluent 2 (sáng / tối / tương phản cao / mật độ gọn) + biến shadcn. Thêm vào CSS gốc: @import \"./bong-ui/styles/tailwind.css\";",
+      "dependencies": [
+        "tw-animate-css@^1.5.0"
+      ],
+      "registryDependencies": [
+        "@bong/utils",
+        "@bong/portal"
+      ],
+      "files": [
+        {
+          "path": "src/bong-ui/styles/shadcn-base.css",
+          "type": "registry:file",
+          "target": "src/bong-ui/styles/shadcn-base.css"
+        },
+        {
+          "path": "src/bong-ui/styles/shadcn.css",
+          "type": "registry:file",
+          "target": "src/bong-ui/styles/shadcn.css"
+        },
+        {
+          "path": "src/bong-ui/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "src/bong-ui/styles/tailwind.css"
+        },
+        {
+          "path": "src/bong-ui/styles/tokens.css",
+          "type": "registry:file",
+          "target": "src/bong-ui/styles/tokens.css"
+        }
+      ]
+    },
+    {
+      "name": "bong-ui",
+      "type": "registry:block",
+      "title": "BongUI",
+      "description": "Bộ component nghiệp vụ trên nền shadcn: DataGrid, BongForm (wizard, nháp), biểu đồ, ma trận rủi ro, pivot, Gantt, Kanban, bình luận…",
+      "dependencies": [
+        "tailwind-merge@^3.7.3",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "@bong/accordion",
+        "@bong/button",
+        "@bong/checkbox",
+        "@bong/dialog",
+        "@bong/dropdown-menu",
+        "@bong/fluent-theme",
+        "@bong/popover",
+        "@bong/portal",
+        "@bong/progress",
+        "@bong/radio-group",
+        "@bong/sheet",
+        "@bong/switch",
+        "@bong/tabs",
+        "@bong/tooltip",
+        "@bong/utils"
+      ],
+      "files": [
+        {
+          "path": "src/bong-ui/charts/BarChart.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/charts/BarChart.tsx"
+        },
+        {
+          "path": "src/bong-ui/charts/ChartFrame.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/charts/ChartFrame.tsx"
+        },
+        {
+          "path": "src/bong-ui/charts/DonutChart.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/charts/DonutChart.tsx"
+        },
+        {
+          "path": "src/bong-ui/charts/Heatmap.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/charts/Heatmap.tsx"
+        },
+        {
+          "path": "src/bong-ui/charts/LineChart.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/charts/LineChart.tsx"
+        },
+        {
+          "path": "src/bong-ui/charts/index.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/charts/index.ts"
+        },
+        {
+          "path": "src/bong-ui/charts/scale.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/charts/scale.ts"
+        },
+        {
+          "path": "src/bong-ui/collab/AuditLog.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/collab/AuditLog.tsx"
+        },
+        {
+          "path": "src/bong-ui/collab/CommentThread.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/collab/CommentThread.tsx"
+        },
+        {
+          "path": "src/bong-ui/collab/index.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/collab/index.ts"
+        },
+        {
+          "path": "src/bong-ui/collab/text.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/collab/text.ts"
+        },
+        {
+          "path": "src/bong-ui/components/Accordion.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Accordion.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Avatar.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Avatar.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Badge.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Badge.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Breadcrumb.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Breadcrumb.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Button.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Button.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Card.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Card.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Checkbox.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Checkbox.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/CheckboxGroup.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/CheckboxGroup.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/ColorPicker.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/ColorPicker.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Combobox.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Combobox.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/CommandPalette.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/CommandPalette.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/DateRangePicker.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/DateRangePicker.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Dialog.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Dialog.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Divider.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Divider.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Drawer.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Drawer.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/EmptyState.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/EmptyState.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Field.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Field.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/FilePreview.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/FilePreview.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/FileUpload.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/FileUpload.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Icon.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Icon.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Input.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Input.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Listbox.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Listbox.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/MaskedInput.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/MaskedInput.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Menu.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Menu.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/MessageBar.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/MessageBar.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/NotificationCenter.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/NotificationCenter.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/NumberInput.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/NumberInput.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/OtpInput.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/OtpInput.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Pagination.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Pagination.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/PasswordInput.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/PasswordInput.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/PeoplePicker.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/PeoplePicker.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Popover.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Popover.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/ProgressBar.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/ProgressBar.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/RadioGroup.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/RadioGroup.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Rating.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Rating.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/RichText.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/RichText.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/SearchBox.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/SearchBox.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Segmented.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Segmented.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Select.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Select.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Skeleton.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Skeleton.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Slider.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Slider.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Sortable.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Sortable.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/SpinButton.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/SpinButton.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Spinner.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Spinner.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/SplitButton.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/SplitButton.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Stepper.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Stepper.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Switch.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Switch.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Table.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Table.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Tabs.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Tabs.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Tag.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Tag.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/TagInput.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/TagInput.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Textarea.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Textarea.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/TimePicker.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/TimePicker.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Toaster.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Toaster.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/ToggleButton.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/ToggleButton.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Tooltip.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Tooltip.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Tour.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Tour.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Tree.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Tree.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/TreeSelect.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/TreeSelect.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/icons.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/icons.ts"
+        },
+        {
+          "path": "src/bong-ui/components/styles.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/styles.ts"
+        },
+        {
+          "path": "src/bong-ui/components/tv.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/tv.ts"
+        },
+        {
+          "path": "src/bong-ui/core/dateRange.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/core/dateRange.ts"
+        },
+        {
+          "path": "src/bong-ui/core/exporters.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/core/exporters.ts"
+        },
+        {
+          "path": "src/bong-ui/core/expression.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/core/expression.ts"
+        },
+        {
+          "path": "src/bong-ui/core/filtering.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/core/filtering.ts"
+        },
+        {
+          "path": "src/bong-ui/core/i18n.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/core/i18n.ts"
+        },
+        {
+          "path": "src/bong-ui/core/inputFormat.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/core/inputFormat.ts"
+        },
+        {
+          "path": "src/bong-ui/core/locale.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/core/locale.ts"
+        },
+        {
+          "path": "src/bong-ui/core/sanitize.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/core/sanitize.ts"
+        },
+        {
+          "path": "src/bong-ui/core/utils.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/core/utils.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/BongDataGrid.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/BongDataGrid.tsx"
+        },
+        {
+          "path": "src/bong-ui/datagrid/GridCell.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/GridCell.tsx"
+        },
+        {
+          "path": "src/bong-ui/datagrid/GridColumnChooser.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/GridColumnChooser.tsx"
+        },
+        {
+          "path": "src/bong-ui/datagrid/GridEditor.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/GridEditor.tsx"
+        },
+        {
+          "path": "src/bong-ui/datagrid/GridFilterBuilder.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/GridFilterBuilder.tsx"
+        },
+        {
+          "path": "src/bong-ui/datagrid/GridFilterMenu.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/GridFilterMenu.tsx"
+        },
+        {
+          "path": "src/bong-ui/datagrid/GridPopupMenu.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/GridPopupMenu.tsx"
+        },
+        {
+          "path": "src/bong-ui/datagrid/cells.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/cells.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/hooks/useGridClipboard.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/hooks/useGridClipboard.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/hooks/useGridColumns.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/hooks/useGridColumns.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/hooks/useGridEditing.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/hooks/useGridEditing.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/hooks/useGridFormat.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/hooks/useGridFormat.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/hooks/useGridIO.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/hooks/useGridIO.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/hooks/useGridPersist.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/hooks/useGridPersist.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/hooks/useGridPipeline.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/hooks/useGridPipeline.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/hooks/useGridSelection.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/hooks/useGridSelection.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/hooks/useGridVirtual.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/hooks/useGridVirtual.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/hooks/useRowModel.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/hooks/useRowModel.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/hooks/useStateRef.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/hooks/useStateRef.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/index.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/index.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/parts/CardList.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/parts/CardList.tsx"
+        },
+        {
+          "path": "src/bong-ui/datagrid/parts/GridBody.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/parts/GridBody.tsx"
+        },
+        {
+          "path": "src/bong-ui/datagrid/parts/GridDialogs.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/parts/GridDialogs.tsx"
+        },
+        {
+          "path": "src/bong-ui/datagrid/parts/GridFooter.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/parts/GridFooter.tsx"
+        },
+        {
+          "path": "src/bong-ui/datagrid/parts/GridHeader.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/parts/GridHeader.tsx"
+        },
+        {
+          "path": "src/bong-ui/datagrid/parts/Toolbar.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/parts/Toolbar.tsx"
+        },
+        {
+          "path": "src/bong-ui/datagrid/popover.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/popover.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/types.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/types.ts"
+        },
+        {
+          "path": "src/bong-ui/datagrid/useDataGrid.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/datagrid/useDataGrid.ts"
+        },
+        {
+          "path": "src/bong-ui/domain/Gantt.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/domain/Gantt.tsx"
+        },
+        {
+          "path": "src/bong-ui/domain/Kanban.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/domain/Kanban.tsx"
+        },
+        {
+          "path": "src/bong-ui/domain/KpiCard.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/domain/KpiCard.tsx"
+        },
+        {
+          "path": "src/bong-ui/domain/PivotTable.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/domain/PivotTable.tsx"
+        },
+        {
+          "path": "src/bong-ui/domain/RiskMatrix.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/domain/RiskMatrix.tsx"
+        },
+        {
+          "path": "src/bong-ui/domain/index.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/domain/index.ts"
+        },
+        {
+          "path": "src/bong-ui/domain/logic.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/domain/logic.ts"
+        },
+        {
+          "path": "src/bong-ui/form/BongForm.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/form/BongForm.tsx"
+        },
+        {
+          "path": "src/bong-ui/form/index.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/form/index.ts"
+        },
+        {
+          "path": "src/bong-ui/form/rules.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/form/rules.ts"
+        },
+        {
+          "path": "src/bong-ui/form/useBongForm.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/form/useBongForm.ts"
+        },
+        {
+          "path": "src/bong-ui/hooks/index.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/hooks/index.ts"
+        },
+        {
+          "path": "src/bong-ui/hooks/toast.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/hooks/toast.ts"
+        },
+        {
+          "path": "src/bong-ui/index.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/index.ts"
+        },
+        {
+          "path": "src/bong-ui/layout/AppShell.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/layout/AppShell.tsx"
+        },
+        {
+          "path": "src/bong-ui/layout/Container.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/layout/Container.tsx"
+        },
+        {
+          "path": "src/bong-ui/layout/Grid.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/layout/Grid.tsx"
+        },
+        {
+          "path": "src/bong-ui/layout/PageHeader.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/layout/PageHeader.tsx"
+        },
+        {
+          "path": "src/bong-ui/layout/SplitPane.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/layout/SplitPane.tsx"
+        },
+        {
+          "path": "src/bong-ui/layout/Stack.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/layout/Stack.tsx"
+        },
+        {
+          "path": "src/bong-ui/layout/Toolbar.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/layout/Toolbar.tsx"
+        },
+        {
+          "path": "src/bong-ui/layout/index.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/layout/index.ts"
+        },
+        {
+          "path": "src/bong-ui/layout/tokens.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/layout/tokens.ts"
+        },
+        {
+          "path": "src/bong-ui/provider/BongProvider.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/provider/BongProvider.tsx"
+        },
+        {
+          "path": "src/bong-ui/provider/index.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/provider/index.ts"
+        }
+      ]
+    }
+  ]
+}

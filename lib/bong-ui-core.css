@@ -1,0 +1,7 @@
+/* Như bong-ui.css nhưng KHÔNG có preflight — dùng khi app đã có reset riêng (Bootstrap, MUI…) */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import '../src/bong-ui/styles/tailwind.css';
+@source '../src/bong-ui';
+@source '../src/components/ui';

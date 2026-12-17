@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationDir": "dist-lib/types",
+    "rootDir": "src",
+    "incremental": false,
+    "tsBuildInfoFile": null,
+    "types": [
+      "vite/client"
+    ]
+  },
+  "include": [
+    "src/bong-ui",
+    "src/components/ui",
+    "src/lib",
+    "src/hooks"
+  ]
+}

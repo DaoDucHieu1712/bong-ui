@@ -1,0 +1,17 @@
+# Môi trường CI dựng sẵn: Node 22 + Python Playwright + Chromium / Firefox / WebKit (ảnh chính thức của Playwright).
+# Ảnh chụp baseline (tests/e2e/baseline*) nên được tạo TRONG container này để font / khử răng cưa khớp giữa máy dev và CI:
+#   docker build -f Dockerfile.ci -t bong-ci .
+#   docker run --rm -v "$PWD:/app" bong-ci bash -lc "npm ci && npm run build && python3 tests/e2e/visual.py --update"
+#   docker run --rm -v "$PWD:/app" bong-ci                       # chạy toàn bộ kiểm tra
+# ⚠ Chưa chạy thử trong môi trường dựng (không có Docker) — kiểm tra lại tag ảnh Playwright khớp bản pip.
+FROM mcr.microsoft.com/playwright/python:v1.63.0-noble
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates fonts-noto-core \
+ && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+ && apt-get install -y --no-install-recommends nodejs \
+ && pip install --no-cache-dir pillow \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+ENV CI=1
+CMD ["bash", "-lc", "npm ci && npm run typecheck && npm test && npm run build && npm run build:lib && npm run size && for b in chromium firefox webkit; do python3 tests/e2e/run.py --browser $b || exit 1; done"]
