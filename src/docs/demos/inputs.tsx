@@ -187,8 +187,54 @@ export function SelectDemo() {
   const [depts, setDepts] = useState<string[]>(['credit', 'ops'])
   const [orgOne, setOrgOne] = useState<string | null>('c-appr')
   const [orgMany, setOrgMany] = useState<string[]>(['retail', 's-it-sec'])
+  const [method, setMethod] = useState<string>('all')
+  const [period, setPeriod] = useState<string>('q4')
+  const [levels, setLevels] = useState<string[]>([])
   return (
     <>
+      <DocExample
+        id="select-inline"
+        title="Nhãn trong ô (bộ lọc trên thanh công cụ)"
+        desc="inlineLabel đặt nhãn trước giá trị, fit cho ô co theo nội dung. Trình đọc màn hình đọc “Cách thức: Tất cả”."
+        code={'<BongSelect inlineLabel="Cách thức" fit value={method} onChange={setMethod} options={[\n  { label: "Tất cả", value: "all" }, …\n]} />'}
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <BongSelect
+            inlineLabel="Cách thức"
+            fit
+            value={method}
+            onChange={(v) => setMethod(v as string)}
+            options={[
+              { label: 'Tất cả', value: 'all' },
+              { label: 'Tự động', value: 'auto' },
+              { label: 'Thủ công', value: 'manual' },
+              { label: 'Định kỳ', value: 'scheduled' },
+            ]}
+          />
+          <BongSelect
+            inlineLabel="Kỳ"
+            fit
+            value={period}
+            onChange={(v) => setPeriod(v as string)}
+            options={[
+              { label: 'Quý 4/2026', value: 'q4' },
+              { label: 'Quý 3/2026', value: 'q3' },
+              { label: 'Cả năm 2026', value: 'y2026' },
+            ]}
+          />
+          <BongSelect
+            inlineLabel="Mức độ"
+            fit
+            multiple
+            clearable
+            placeholder="Tất cả"
+            value={levels}
+            onChange={(v) => setLevels(v as string[])}
+            options={['Thấp', 'Trung bình', 'Cao', 'Nghiêm trọng'].map((x) => ({ label: x, value: x }))}
+          />
+          <BongSelect inlineLabel="Cách thức" fit size="small" value={method} onChange={(v) => setMethod(v as string)} options={[{ label: 'Tất cả', value: 'all' }, { label: 'Tự động', value: 'auto' }]} />
+        </div>
+      </DocExample>
       <DocExample title="Có nhóm" code={'<BongSelect value={dept} onChange={setDept} options={options} clearable />'}>
         <div className={L.grid}><BongField label="Đơn vị"><BongSelect value={dept} onChange={setDept} options={deptOptions} clearable /></BongField></div>
       </DocExample>

@@ -2,7 +2,7 @@ import userEvent from '@testing-library/user-event'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { BongCheckbox, BongInput, BongPagination, BongSwitch, BongTabs, cn, pageItems, toast, useToasts } from '../../src/bong-ui'
+import { BongCheckbox, BongInput, BongPagination, BongSelect, BongSwitch, BongTabs, cn, pageItems, toast, useToasts } from '../../src/bong-ui'
 
 describe('tv / cn', () => {
   it('giữ token chữ tuỳ biến khi merge', () => {
@@ -84,5 +84,17 @@ describe('toast store', () => {
     expect(list.length).toBe(1)
     act(() => toast.dismiss(id))
     expect(list.length).toBe(0)
+  })
+})
+
+describe('BongSelect inlineLabel', () => {
+  it('nhãn trong ô được đọc cùng giá trị', () => {
+    render(<BongSelect inlineLabel="Cách thức" fit value="all" options={[{ label: 'Tất cả', value: 'all' }]} />)
+    const cb = screen.getByRole('combobox')
+    expect(cb.textContent).toContain('Cách thức:')
+    expect(cb.textContent).toContain('Tất cả')
+    const ids = cb.getAttribute('aria-labelledby')!.split(' ')
+    expect(ids.map((i) => document.getElementById(i)?.textContent).join(' ')).toBe('Cách thức: Tất cả')
+    expect(cb.className).toContain('w-auto')
   })
 })

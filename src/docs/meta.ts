@@ -267,6 +267,8 @@ export const PAGES: DocPage[] = [
       { name: 'multiple', type: 'boolean', default: 'false', desc: 'Chọn nhiều' },
       { name: 'searchable', type: 'boolean', default: 'false', desc: 'Gõ để lọc' },
       { name: 'clearable', type: 'boolean', default: 'false', desc: 'Nút xoá lựa chọn' },
+      { name: 'inlineLabel', type: 'ReactNode', desc: 'Nhãn trong ô trước giá trị (“Cách thức: Tất cả”) — kiểu bộ lọc trên toolbar; tự thêm dấu “:”' },
+      { name: 'fit', type: 'boolean', default: 'false', desc: 'Ô co theo nội dung thay vì giãn hết chiều ngang' },
       { name: 'placeholder', type: 'string', default: "'Chọn…'", desc: '' },
       { name: 'maxLabels', type: 'number', default: '2', desc: 'Số nhãn hiện trước khi gộp “+N”' },
       { name: 'filter', type: '(option, query) => boolean', desc: 'Hàm lọc tuỳ biến' },

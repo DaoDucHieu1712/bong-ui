@@ -48,6 +48,13 @@ export interface SelectProps {
   onOpenChange?: (open: boolean) => void
   /** Mở danh sách ngay khi mount (editor ô lưới) */
   defaultOpen?: boolean
+  /**
+   * Nhãn nằm trong ô, trước giá trị — kiểu bộ lọc trên thanh công cụ: “Cách thức: Tất cả ⌄”.
+   * Được đọc cùng giá trị cho trình đọc màn hình.
+   */
+  inlineLabel?: ReactNode
+  /** Ô co theo nội dung thay vì giãn hết chiều ngang (hợp với inlineLabel trên toolbar) */
+  fit?: boolean
   className?: string
   id?: string
   'aria-label'?: string
@@ -95,13 +102,15 @@ export function BongSelect(props: SelectProps) {
 
 function FlatSelect({
   value, onChange, options, multiple, searchable, clearable, placeholder: placeholderProp, emptyText: emptyProp, size: sizeProp,
-  appearance = 'outline', disabled, invalid, maxHeight = 300, maxLabels = 2, filter, renderOption, onOpenChange, defaultOpen, className, id, 'aria-label': ariaLabel, ref,
+  appearance = 'outline', disabled, invalid, maxHeight = 300, maxLabels = 2, filter, renderOption, onOpenChange, defaultOpen, inlineLabel, fit, className, id, 'aria-label': ariaLabel, ref,
 }: SelectProps) {
   const tr = useT()
   const placeholder = placeholderProp ?? tr('selectPlaceholder')
   const emptyText = emptyProp ?? tr('noResults')
   const field = useField()
   const listId = useId()
+  const inlineId = useId()
+  const valueId = useId()
   const size = sizeProp ?? field?.size ?? 'medium'
   const isInvalid = !!invalid || !!field?.invalid
   const [open, setOpen] = useState(false)
@@ -198,12 +207,18 @@ function FlatSelect({
       aria-haspopup={searchable ? undefined : 'listbox'}
       aria-invalid={isInvalid || undefined}
       aria-label={searchable ? undefined : ariaLabel}
-      aria-labelledby={searchable || ariaLabel ? undefined : [field?.labelId, id ?? field?.id].filter(Boolean).join(' ') || undefined}
+      aria-labelledby={searchable || ariaLabel ? undefined : [field?.labelId, inlineLabel != null ? inlineId : undefined, id ?? field?.id ?? (inlineLabel != null ? valueId : undefined)].filter(Boolean).join(' ') || undefined}
       aria-describedby={searchable ? undefined : field?.describedBy}
-      className={s.root({ className: cx('cursor-pointer select-none focus-visible:outline-none focus-visible:after:scale-x-100', disabled && 'cursor-not-allowed', className) })}
+      className={s.root({ className: cx('cursor-pointer select-none focus-visible:outline-none focus-visible:after:scale-x-100', disabled && 'cursor-not-allowed', fit && 'inline-flex w-auto max-w-full', className) })}
       onClick={() => !searchable && (open ? close() : doOpen())}
       onKeyDown={(e) => !searchable && onKey(e)}
     >
+      {inlineLabel != null && (
+        <span id={inlineId} className={cx('shrink-0 ps-0.5 whitespace-nowrap', disabled ? 'text-fg-disabled' : 'text-fg-3')}>
+          {inlineLabel}
+          {typeof inlineLabel === 'string' && !/[:：]\s*$/.test(inlineLabel) ? ':' : ''}
+        </span>
+      )}
       {searchable ? (
         <input
           ref={input}
@@ -214,6 +229,7 @@ function FlatSelect({
           aria-controls={open ? listId : undefined}
           aria-describedby={field?.describedBy}
           aria-label={ariaLabel}
+          aria-labelledby={ariaLabel || inlineLabel == null ? undefined : [field?.labelId, inlineId].filter(Boolean).join(' ')}
           value={query}
           placeholder={display || placeholder}
           disabled={disabled}
@@ -227,7 +243,7 @@ function FlatSelect({
           onKeyDown={onKey}
         />
       ) : (
-        <span id={id ?? field?.id} className={cx('min-w-0 flex-1 truncate px-0.5', !display && 'text-fg-4', disabled && 'text-fg-disabled')}>{display || placeholder}</span>
+        <span id={id ?? field?.id ?? (inlineLabel != null ? valueId : undefined)} className={cx('min-w-0 truncate px-0.5', fit ? 'flex-initial' : 'flex-1', !display && 'text-fg-4', disabled && 'text-fg-disabled')}>{display || placeholder}</span>
       )}
       {clearable && selected.length > 0 && !disabled && (
         <button type="button" className={s.btn()} aria-label={tr('clearSelection')} tabIndex={-1} onClick={(e) => (e.stopPropagation(), onChange?.(multiple ? [] : null))}>
