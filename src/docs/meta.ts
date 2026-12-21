@@ -244,7 +244,7 @@ export const PAGES: DocPage[] = [
     description: 'Ô nhập số có nút tăng/giảm, định dạng phân tách hàng nghìn theo locale (vi-VN: 1.250.000), giới hạn min/max và số thập phân.',
     whenToUse: ['Số tiền, số lượng, tỷ lệ phần trăm', 'Dùng suffix cho đơn vị: ₫, %, ngày'],
     dont: ['Mã số / số điện thoại (không tính toán) — dùng Input'],
-    a11y: ['↑ ↓ tăng giảm 1 bước, Shift + ↑ ↓ tăng giảm 10 bước', 'role="spinbutton" với aria-valuenow/min/max'],
+    a11y: ['↑ ↓ tăng giảm 1 bước, Shift + ↑ ↓ / PageUp PageDown 10 bước, Home / End về min / max', 'Giữ chuột trên nút để lặp liên tục', 'role="spinbutton" với aria-valuenow/min/max'],
     props: [
       vModel('number | null'),
       { name: 'min / max', type: 'number', desc: 'Giới hạn' },
@@ -253,6 +253,7 @@ export const PAGES: DocPage[] = [
       { name: 'thousands', type: 'boolean', default: 'true', desc: 'Phân tách hàng nghìn' },
       { name: 'locale', type: 'string', default: "'vi-VN'", desc: 'Locale định dạng' },
       { name: 'suffix', type: 'string', desc: 'Đơn vị phía sau' },
+      { name: 'controls', type: "'stacked' | 'boxed' | 'split' | 'none'", default: "'stacked'", desc: 'Kiểu nút: ▲▼ trơn · ▲▼ trong khối có đường kẻ · − số + · ẩn nút' },
     ],
   },
   {

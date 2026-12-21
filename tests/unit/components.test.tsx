@@ -2,7 +2,7 @@ import userEvent from '@testing-library/user-event'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { BongCheckbox, BongInput, BongPagination, BongSelect, BongSwitch, BongTabs, cn, pageItems, toast, useToasts } from '../../src/bong-ui'
+import { BongCheckbox, BongInput, BongPagination, BongSelect, BongSpinButton, BongSwitch, BongTabs, cn, pageItems, toast, useToasts } from '../../src/bong-ui'
 
 describe('tv / cn', () => {
   it('giữ token chữ tuỳ biến khi merge', () => {
@@ -96,5 +96,24 @@ describe('BongSelect inlineLabel', () => {
     const ids = cb.getAttribute('aria-labelledby')!.split(' ')
     expect(ids.map((i) => document.getElementById(i)?.textContent).join(' ')).toBe('Cách thức: Tất cả')
     expect(cb.className).toContain('w-auto')
+  })
+})
+
+describe('BongSpinButton controls', () => {
+  const Spin = (p: { controls: 'boxed' | 'split' }) => {
+    const [v, setV] = useState<number | null>(1)
+    return <BongSpinButton controls={p.controls} value={v} onChange={setV} min={0} max={2} aria-label="Số" />
+  }
+  it.each(['boxed', 'split'] as const)('%s: nút tăng/giảm và chặn min/max', (controls) => {
+    render(<Spin controls={controls} />)
+    const input = screen.getByRole('spinbutton')
+    const up = screen.getByRole('button', { name: 'Tăng' })
+    const down = screen.getByRole('button', { name: 'Giảm' })
+    fireEvent.pointerDown(up, { button: 0 }); fireEvent.pointerUp(up)
+    expect((input as HTMLInputElement).value).toBe('2')
+    expect((up as HTMLButtonElement).disabled).toBe(true)
+    fireEvent.keyDown(input, { key: 'Home' })
+    expect((input as HTMLInputElement).value).toBe('0')
+    expect((down as HTMLButtonElement).disabled).toBe(true)
   })
 })

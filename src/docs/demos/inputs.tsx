@@ -157,7 +157,29 @@ export function SpinDemo() {
   const [amount, setAmount] = useState<number | null>(1250000000)
   const [prob, setProb] = useState<number | null>(35)
   const [rate, setRate] = useState<number | null>(6.75)
+  const [n1, setN1] = useState<number | null>(0)
+  const [n2, setN2] = useState<number | null>(3)
+  const [n3, setN3] = useState<number | null>(10)
   return (
+    <>
+    <DocExample
+      id="spin-controls"
+      title="Kiểu nút tăng/giảm"
+      desc="controls = stacked (mặc định) · boxed (khối có đường kẻ) · split (− số +) · none. Giữ chuột trên nút để tăng/giảm liên tục."
+      code={'<BongSpinButton controls="boxed" value={n} onChange={setN} />\n<BongSpinButton controls="split" value={n} onChange={setN} min={1} max={10} />'}
+    >
+      <div className={L.grid3}>
+        <BongField label="Boxed"><BongSpinButton controls="boxed" value={n1} onChange={setN1} /></BongField>
+        <BongField label="Split" hint="1 – 10"><BongSpinButton controls="split" value={n2} onChange={setN2} min={1} max={10} /></BongField>
+        <BongField label="Stacked (mặc định)"><BongSpinButton value={n3} onChange={setN3} step={5} suffix="ngày" /></BongField>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <BongSpinButton controls="boxed" size="small" value={n1} onChange={setN1} aria-label="Boxed nhỏ" className="w-28" />
+        <BongSpinButton controls="boxed" size="large" value={n1} onChange={setN1} aria-label="Boxed lớn" className="w-36" />
+        <BongSpinButton controls="split" size="small" value={n2} onChange={setN2} min={1} max={10} aria-label="Split nhỏ" className="w-28" />
+        <BongSpinButton controls="boxed" disabled value={0} aria-label="Đã khoá" className="w-28" />
+      </div>
+    </DocExample>
     <DocExample title="Tiền, phần trăm, thập phân" code={'<BongSpinButton value={loss} onChange={setLoss} step={1_000_000} min={0} suffix="₫" />'}>
       <div className={L.grid3}>
         <BongField label="Tổn thất (₫)"><BongSpinButton value={amount} onChange={setAmount} step={1000000} min={0} suffix="₫" /></BongField>
@@ -165,6 +187,7 @@ export function SpinDemo() {
         <BongField label="Lãi suất" hint="2 chữ số thập phân"><BongSpinButton value={rate} onChange={setRate} step={0.25} precision={2} suffix="%/năm" /></BongField>
       </div>
     </DocExample>
+    </>
   )
 }
 
