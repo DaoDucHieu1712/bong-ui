@@ -18,6 +18,7 @@ const CASES = {
   'DataGrid': ['BongDataGrid'],
   'Biểu đồ (4 loại)': ['BongBarChart', 'BongLineChart', 'BongDonutChart', 'BongHeatmap'],
   'Nghiệp vụ (ma trận, pivot, gantt, kanban)': ['BongRiskMatrix', 'BongPivotTable', 'BongGantt', 'BongKanban'],
+  'Đa phương tiện (ảnh, cắt ảnh, video, bản đồ)': ['BongImage', 'BongImageGallery', 'BongImageCropper', 'BongVideo', 'BongMap', 'compressImage'],
   'Toàn bộ thư viện': ['*'],
 }
 

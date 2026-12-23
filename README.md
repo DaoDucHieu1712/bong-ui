@@ -1,7 +1,7 @@
 # BongUI — React 19 + Tailwind CSS v4 trên nền shadcn/ui (Base UI)
 
 Bộ control phong cách **Outlook / Microsoft Fluent 2** cho ứng dụng nghiệp vụ nhiều form và báo cáo.
-Hơn 80 component, 66 icon: bộ nhập liệu đầy đủ + BongForm (schema, kiểm tra hợp lệ, wizard, tự lưu nháp), hệ layout, `BongDataGrid` (134 chức năng), biểu đồ, component nghiệp vụ (ma trận rủi ro, KPI, pivot, Gantt, Kanban, bình luận @nhắc tên, lịch sử thay đổi). Theme sáng / tối / tương phản cao, tiếng Việt / tiếng Anh, RTL, mật độ gọn. Phần nền là **shadcn/ui bản Base UI** với style “fluent” (`src/components/ui`), phân phối qua **shadcn registry `@bong`**. Có thư viện .NET đi kèm (`server/`).
+Hơn 85 component, 90 icon: bộ nhập liệu đầy đủ + BongForm (schema, kiểm tra hợp lệ, wizard, tự lưu nháp), hệ layout, `BongDataGrid` (134 chức năng), biểu đồ, component nghiệp vụ (ma trận rủi ro, KPI, pivot, Gantt, Kanban, bình luận @nhắc tên, lịch sử thay đổi), đa phương tiện (ảnh, cắt / nén ảnh, video, bản đồ). Theme sáng / tối / tương phản cao, tiếng Việt / tiếng Anh, RTL, mật độ gọn. Phần nền là **shadcn/ui bản Base UI** với style “fluent” (`src/components/ui`), phân phối qua **shadcn registry `@bong`**. Có thư viện .NET đi kèm (`server/`).
 
 ```
 npm install
@@ -90,6 +90,15 @@ Mã được chép vào dự án — sửa trực tiếp như mọi component sh
 ## Component bổ sung
 
 `BongStepper` · `BongPopover` · `BongCommandPalette` (Ctrl + K) · `BongPeoplePicker` · `BongEmptyState` · `BongNotificationCenter` · `BongFilePreview` (ảnh / PDF / CSV) · `BongRichText` (đầu ra qua `sanitizeHtml` allowlist) · `BongSplitButton` · `BongToggleButton`. BongForm thêm `steps` (wizard, kiểm tra theo bước) và `draftKey` (tự lưu nháp, không lưu mật khẩu / OTP / file).
+
+## Đa phương tiện
+
+Không thêm thư viện ngoài.
+
+- `BongImage`: giữ chỗ theo `ratio`, tải lười, khung chờ / nền mờ, ảnh lỗi (Thử lại hoặc `fallback`), `caption`, `preview` mở trình xem toàn màn hình (phóng, kéo, xoay, lật, tải xuống). `BongImageGroup` xem chung nhiều ảnh, `BongImageGallery` lưới ảnh có “+n”, `BongImageViewer` dùng riêng.
+- `BongImageCropper` (khung chữ nhật / tròn, xoay 90° và ±45°, lật) + `compressImage`, `cropImage`, `readImageInfo`: xử lý bằng canvas ngay trên trình duyệt trước khi tải lên.
+- `BongVideo`: thanh điều khiển Fluent, phụ đề WebVTT, chương, tốc độ, hình trong hình, toàn màn hình, `resumeKey` nhớ vị trí; link YouTube / Vimeo nhúng kiểu bấm mới tải (youtube-nocookie).
+- `BongMap`: bản đồ tile (mặc định OpenStreetMap, đổi bằng `tileUrl` để tự host trong mạng nội bộ), ghim màu + popup, gom cụm, vòng tròn / vùng / tuyến, vị trí của tôi, thước tỷ lệ; theme tối đảo màu tile.
 
 ## Phía server (.NET)
 

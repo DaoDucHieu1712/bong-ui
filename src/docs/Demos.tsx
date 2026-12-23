@@ -10,6 +10,7 @@ import * as FM from './demos/forms'
 import * as I from './demos/inputs'
 import * as LY from './demos/layout'
 import * as M from './demos/misc'
+import * as MD from './demos/media'
 import * as S from './demos/start'
 
 type Demo = ComponentType<{ go: (k: string) => void }>
@@ -29,6 +30,7 @@ const DEMOS: Record<string, Demo> = {
   tag: D.TagDemo, avatar: D.AvatarDemo, tree: D.TreeDemo, sortable: D.SortableDemo,
   tabs: M.TabsDemo, breadcrumb: M.BreadcrumbDemo, accordion: M.AccordionDemo, messagebar: M.MessageBarDemo, toast: M.ToastDemo,
   progress: M.ProgressDemo, spinner: M.SpinnerDemo, skeleton: M.SkeletonDemo, dialog: M.DialogDemo, drawer: M.DrawerDemo,
+  image: MD.ImageDemo, 'image-cropper': MD.ImageCropperDemo, video: MD.VideoDemo, map: MD.MapDemo,
   tooltip: M.TooltipDemo, tour: M.TourDemo, card: M.CardDemo, divider: M.DividerDemo,
   'layout-system': LY.LayoutSystemDemo, stack: LY.StackDemo, grid: LY.GridDemo, container: LY.ContainerDemo,
   appshell: LY.AppShellDemo, splitpane: LY.SplitPaneDemo, pageheader: LY.PageHeaderDemo, toolbar: LY.ToolbarDemo,

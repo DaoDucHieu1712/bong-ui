@@ -1197,6 +1197,21 @@
           "target": "src/bong-ui/components/Icon.tsx"
         },
         {
+          "path": "src/bong-ui/components/Image.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Image.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/ImageCropper.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/ImageCropper.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/ImageViewer.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/ImageViewer.tsx"
+        },
+        {
           "path": "src/bong-ui/components/Input.tsx",
           "type": "registry:file",
           "target": "src/bong-ui/components/Input.tsx"
@@ -1205,6 +1220,11 @@
           "path": "src/bong-ui/components/Listbox.tsx",
           "type": "registry:file",
           "target": "src/bong-ui/components/Listbox.tsx"
+        },
+        {
+          "path": "src/bong-ui/components/Map.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Map.tsx"
         },
         {
           "path": "src/bong-ui/components/MaskedInput.tsx",
@@ -1392,6 +1412,11 @@
           "target": "src/bong-ui/components/TreeSelect.tsx"
         },
         {
+          "path": "src/bong-ui/components/Video.tsx",
+          "type": "registry:file",
+          "target": "src/bong-ui/components/Video.tsx"
+        },
+        {
           "path": "src/bong-ui/components/icons.ts",
           "type": "registry:file",
           "target": "src/bong-ui/components/icons.ts"
@@ -1430,6 +1455,11 @@
           "path": "src/bong-ui/core/i18n.ts",
           "type": "registry:file",
           "target": "src/bong-ui/core/i18n.ts"
+        },
+        {
+          "path": "src/bong-ui/core/image.ts",
+          "type": "registry:file",
+          "target": "src/bong-ui/core/image.ts"
         },
         {
           "path": "src/bong-ui/core/inputFormat.ts",

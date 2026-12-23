@@ -31,7 +31,7 @@ export interface DocPage {
   keywords?: string
 }
 
-export type GroupKey = 'start' | 'foundations' | 'actions' | 'inputs' | 'forms' | 'data' | 'charts' | 'domain' | 'navigation' | 'feedback' | 'overlays' | 'layout'
+export type GroupKey = 'start' | 'foundations' | 'actions' | 'inputs' | 'forms' | 'data' | 'charts' | 'domain' | 'media' | 'navigation' | 'feedback' | 'overlays' | 'layout'
 
 export const GROUPS: { key: GroupKey; title: string; desc: string }[] = [
   { key: 'start', title: 'Bắt đầu', desc: 'Cài đặt và nguyên tắc chung' },
@@ -42,6 +42,7 @@ export const GROUPS: { key: GroupKey; title: string; desc: string }[] = [
   { key: 'data', title: 'Hiển thị dữ liệu', desc: 'Trình bày thông tin, trạng thái' },
   { key: 'charts', title: 'Biểu đồ', desc: 'Trực quan hoá số liệu cho báo cáo' },
   { key: 'domain', title: 'Nghiệp vụ', desc: 'Component cho quản trị rủi ro & báo cáo' },
+  { key: 'media', title: 'Đa phương tiện', desc: 'Ảnh, video, bản đồ' },
   { key: 'navigation', title: 'Điều hướng', desc: 'Di chuyển giữa các nội dung' },
   { key: 'feedback', title: 'Phản hồi', desc: 'Thông báo kết quả, tiến trình' },
   { key: 'overlays', title: 'Lớp phủ', desc: 'Nội dung nổi trên trang' },
@@ -1049,6 +1050,90 @@ export const PAGES: DocPage[] = [
     slots: [{ name: 'empty', type: 'ReactNode', desc: 'Khi list rỗng' }],
   },
 
+
+  // ───────────────────────── ĐA PHƯƠNG TIỆN
+  {
+    key: 'image', title: 'Image', component: 'BongImage', group: 'media', icon: 'image', keywords: 'anh hinh lightbox gallery xem anh preview lazy',
+    description: 'Ảnh có giữ chỗ theo tỷ lệ, tải lười, khung chờ, xử lý ảnh lỗi (thử lại / ảnh thay thế), chú thích và xem phóng to toàn màn hình. Kèm BongImageGroup (xem chung nhiều ảnh), BongImageGallery (lưới ảnh có “+n”) và BongImageViewer (dùng riêng).',
+    whenToUse: ['Ảnh hiện trường, chứng từ, ảnh hồ sơ đính kèm', 'Luôn đặt ratio (hoặc width + height) để trang không bị nhảy khi ảnh tải', 'preview cho ảnh cần xem chi tiết; preview={{ src }} để mở ảnh gốc độ phân giải cao'],
+    dont: ['Bỏ trống alt cho ảnh mang thông tin — chỉ dùng alt="" cho ảnh trang trí', 'Icon / logo nhỏ — dùng BongIcon hoặc thẻ img thường'],
+    a11y: ['Ảnh lỗi có role="img" với nhãn “… — Không tải được ảnh”', 'Trình xem: focus bị giữ trong hộp thoại, Esc đóng và trả focus; ← → chuyển ảnh, + − phóng, 0 vừa khung, R xoay', 'Dải thumbnail là tablist, ← → để chuyển'],
+    props: [
+      { name: 'src · alt', type: 'string', desc: 'Nguồn ảnh và mô tả (bắt buộc)' },
+      { name: 'ratio', type: 'number | string', desc: 'Tỷ lệ khung, vd 16/9, "4/3", 1' },
+      { name: 'width · height', type: 'number | string', desc: 'Kích thước khung' },
+      { name: 'fit · position', type: "'cover' | 'contain' | … · string", default: "'cover'", desc: 'object-fit / object-position' },
+      { name: 'radius', type: "'none' | 'small' | 'medium' | 'large' | 'circular'", default: "'medium'", desc: 'Bo góc' },
+      { name: 'bordered · shadow', type: 'boolean', default: 'false', desc: 'Viền / bóng' },
+      { name: 'placeholder', type: "'skeleton' | 'blur' | 'none'", default: "'skeleton'", desc: 'Hiển thị khi đang tải; blur dùng blurSrc' },
+      { name: 'fallback', type: 'string | ReactNode', desc: 'Ảnh thay thế (URL) hoặc nội dung khi lỗi. Mặc định: icon + Thử lại' },
+      { name: 'preview', type: 'boolean | { src?, fileName? }', default: 'false', desc: 'Bấm để xem phóng to' },
+      { name: 'caption', type: 'ReactNode', desc: 'Chú thích (figure / figcaption)' },
+      { name: 'lazy', type: 'boolean', default: 'true', desc: 'loading="lazy"' },
+      { name: 'BongImageGallery', type: '{ images, columns?, ratio?, layout?: "grid" | "featured", max?, gap? }', desc: 'Lưới ảnh bấm để xem' },
+      { name: 'BongImageViewer', type: '{ images, index, onIndexChange, download?, thumbnails?, loop? }', desc: 'Trình xem ảnh dùng riêng (điều khiển)' },
+    ],
+  },
+  {
+    key: 'image-cropper', title: 'Cắt & nén ảnh', component: 'BongImageCropper', group: 'media', icon: 'crop', keywords: 'crop cat anh xoay nen compress resize avatar upload canvas',
+    description: 'Xử lý ảnh phía trình duyệt, không thư viện ngoài: BongImageCropper để cắt / xoay / lật (khung chữ nhật hoặc tròn), compressImage để thu nhỏ và nén trước khi tải lên, cùng cropImage, readImageInfo, loadImage.',
+    whenToUse: ['Ảnh đại diện, ảnh bìa, ảnh CCCD cần đúng tỷ lệ', 'Nén ảnh chụp điện thoại trước khi tải lên để tiết kiệm băng thông và dung lượng lưu trữ'],
+    dont: ['Chỉnh sửa ảnh chuyên sâu (lớp, bộ lọc) — dùng công cụ chuyên dụng', 'Ảnh khác domain không bật CORS — canvas bị khoá, không xuất được'],
+    a11y: ['Vùng cắt focus được: mũi tên di chuyển (Shift = bước lớn), + − phóng, R / Shift+R xoay, 0 đặt lại', 'Thanh phóng và góc xoay là slider có nhãn'],
+    props: [
+      { name: 'src', type: 'string | Blob | File', desc: 'Ảnh nguồn' },
+      { name: 'aspect', type: 'number', default: '1', desc: 'Tỷ lệ khung cắt rộng / cao' },
+      { name: 'shape', type: "'rect' | 'circle'", default: "'rect'", desc: 'Khung tròn: góc trong suốt khi xuất PNG / WebP' },
+      { name: 'height', type: 'number', default: '320', desc: 'Chiều cao vùng làm việc' },
+      { name: 'maxZoom · controls · grid', type: 'number · boolean · boolean', default: '4 · true · true', desc: 'Phóng tối đa, thanh công cụ, lưới 3×3' },
+      { name: 'ref.crop(options)', type: '→ Promise<{ blob, url, width, height, type }>', desc: 'Xuất vùng cắt; options: type, quality, maxWidth, maxHeight' },
+      { name: 'compressImage(file, options)', type: '→ Promise<ImageResult>', desc: 'maxWidth / maxHeight (1920), type (webp), quality (0,82), keepSmaller' },
+    ],
+  },
+  {
+    key: 'video', title: 'Video', component: 'BongVideo', group: 'media', icon: 'video', keywords: 'video player phat youtube vimeo phu de subtitle',
+    description: 'Trình phát video HTML5 với thanh điều khiển kiểu Fluent: tua có thời gian + chương khi rê chuột, âm lượng, tốc độ, phụ đề, hình trong hình, toàn màn hình, nhớ vị trí đang xem. Link YouTube / Vimeo được nhúng với ảnh bìa, bấm mới tải.',
+    whenToUse: ['Video đào tạo, hướng dẫn nghiệp vụ, ghi hình hiện trường', 'tracks cho phụ đề WebVTT; chapters cho video dài'],
+    dont: ['Video tự phát có tiếng — trình duyệt chặn; chỉ autoPlay kèm muted', 'Ảnh động trang trí lặp lại — cân nhắc người dùng giảm chuyển động'],
+    a11y: ['Space / K phát-dừng · ← → 5 giây · J L 10 giây · ↑ ↓ âm lượng · M tắt tiếng · F toàn màn hình · C phụ đề · 0–9 nhảy tới %', 'Thanh tua là role="slider" với aria-valuetext “0:12 / 1:30”', 'Menu tốc độ / phụ đề dùng menuitemradio, ↑ ↓ di chuyển, Esc đóng'],
+    props: [
+      { name: 'src', type: 'string | { src, type }[]', desc: 'URL, nhiều nguồn, hoặc link YouTube / Vimeo' },
+      { name: 'poster · title', type: 'string', desc: 'Ảnh bìa, tiêu đề (nhãn vùng)' },
+      { name: 'tracks', type: '{ src, srclang, label, default? }[]', desc: 'Phụ đề WebVTT' },
+      { name: 'chapters', type: '{ time, title }[]', desc: 'Mốc chương trên thanh tua' },
+      { name: 'ratio', type: 'number | string', default: '16/9', desc: 'Tỷ lệ khung' },
+      { name: 'autoPlay · muted · loop', type: 'boolean', default: 'false', desc: '' },
+      { name: 'rates', type: 'number[]', default: '[0.5 … 2]', desc: 'Các tốc độ phát' },
+      { name: 'resumeKey', type: 'string', desc: 'Nhớ vị trí đang xem (localStorage)' },
+      { name: 'embedFacade', type: 'boolean', default: 'true', desc: 'YouTube / Vimeo: bấm mới tải iframe' },
+      { name: 'ref', type: '{ play, pause, seek, element }', desc: 'Điều khiển từ ngoài' },
+    ],
+    events: [
+      { name: 'onTimeUpdate', type: '(seconds, duration) => void', desc: 'Mỗi lần thời gian thay đổi' },
+      { name: 'onEnded', type: '() => void', desc: 'Phát xong' },
+    ],
+  },
+  {
+    key: 'map', title: 'Map', component: 'BongMap', group: 'media', icon: 'map', keywords: 'ban do map marker ghim osm toa do chi nhanh cluster',
+    description: 'Bản đồ tile (OpenStreetMap hoặc nguồn tile tuỳ chọn), không cần thư viện ngoài: kéo / cuộn / chụm để phóng, ghim có màu + popup, gom cụm, vẽ vòng tròn – vùng – tuyến, vị trí của tôi, thước tỷ lệ. Theme tối tự đảo màu tile.',
+    whenToUse: ['Mạng lưới chi nhánh / ATM, vị trí sự cố, vùng ảnh hưởng', 'cluster khi > 50 điểm', 'Môi trường nội bộ không ra Internet: tự host tile và truyền tileUrl'],
+    dont: ['Chỉ đường, tìm địa chỉ, bản đồ 3D — dùng dịch vụ bản đồ chuyên dụng', 'Dùng tile OpenStreetMap cho ứng dụng tải lớn — xem chính sách sử dụng tile của OSM, nên tự host hoặc dùng nhà cung cấp tile'],
+    a11y: ['Vùng bản đồ focus được: mũi tên di chuyển, + − phóng', 'Mỗi ghim là nút có nhãn, Tab để duyệt, Enter mở popup, Esc đóng và trả focus về ghim', 'Cụm đọc số điểm và tên vài điểm đầu'],
+    props: [
+      { name: 'markers', type: '{ id, position: [lat, lng], label, color?, icon?, text?, content? }[]', desc: 'Ghim; content là nội dung popup' },
+      { name: 'shapes', type: 'circle | polygon | polyline', desc: 'Hình vẽ theo toạ độ (circle: bán kính mét)' },
+      { name: 'center · zoom · onViewChange', type: '[lat, lng] · number · (view) => void', desc: 'Điều khiển vị trí (bỏ trống = defaultCenter / defaultZoom)' },
+      { name: 'selectedId · onSelect', type: 'id | null', desc: 'Ghim đang chọn' },
+      { name: 'cluster · fitMarkers', type: 'boolean', default: 'false', desc: 'Gom cụm · tự phóng vừa mọi điểm' },
+      { name: 'tileUrl · subdomains · attribution', type: 'string · string[] · ReactNode', default: 'OpenStreetMap', desc: 'Nguồn tile {z}/{x}/{y}' },
+      { name: 'controls', type: '{ zoom?, locate?, reset? }', default: '{ zoom, reset }', desc: 'Nút điều khiển góc phải' },
+      { name: 'scrollZoom', type: "boolean | 'ctrl'", default: 'true', desc: 'Cuộn chuột để phóng' },
+      { name: 'darkTiles', type: 'boolean', default: 'true', desc: 'Đảo màu tile ở theme tối' },
+      { name: 'height', type: 'number | string', default: '400', desc: 'Chiều cao' },
+      { name: 'ref', type: '{ flyTo, fitBounds, getView }', desc: 'Điều khiển từ ngoài' },
+    ],
+    events: [{ name: 'onMapClick', type: '([lat, lng]) => void', desc: 'Bấm vào chỗ trống trên bản đồ' }],
+  },
   // ───────────────────────── ĐIỀU HƯỚNG
   {
     key: 'tabs', title: 'Tabs', component: 'BongTabs', group: 'navigation', icon: 'navigation',

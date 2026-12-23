@@ -75,6 +75,15 @@ const vi = {
   draftRestored: 'Đã khôi phục bản nháp lúc {0}', draftDiscard: 'Bỏ nháp', draftSaved: 'Đã lưu nháp {0}', stepOf: 'Bước {0}/{1}', moreOptions: 'Tuỳ chọn khác', perPage: '{0} / trang', rowsPerPage: 'Số dòng mỗi trang', stepDone: 'đã xong', stepError: 'có lỗi', stepCurrent: 'bước hiện tại', optional: 'Không bắt buộc', draftDiscarded: 'Đã bỏ bản nháp', next: 'Tiếp tục', prev: 'Quay lại', finish: 'Hoàn tất',
   // Số đọc được
   unitBillion: 'tỷ', unitMillion: 'triệu', unitThousand: 'nghìn',
+  // Đa phương tiện
+  play: 'Phát', pause: 'Tạm dừng', mute: 'Tắt tiếng', unmute: 'Bật tiếng', volume: 'Âm lượng', fullscreen: 'Toàn màn hình', exitFullscreen: 'Thoát toàn màn hình',
+  pip: 'Hình trong hình', captions: 'Phụ đề', captionsOff: 'Tắt phụ đề', speed: 'Tốc độ phát', speedNormal: 'Bình thường', seek: 'Tua video', videoPlayer: 'Trình phát video',
+  videoError: 'Không phát được video', timeOf: '{0} / {1}',
+  zoomIn: 'Phóng to', zoomOut: 'Thu nhỏ', zoomReset: 'Vừa khung', rotateLeft: 'Xoay trái', rotateRight: 'Xoay phải', flip: 'Lật ngang', download: 'Tải xuống',
+  prevImage: 'Ảnh trước', nextImage: 'Ảnh sau', imageOf: 'Ảnh {0}/{1}', imageError: 'Không tải được ảnh', imageViewer: 'Xem ảnh', moreImages: 'Xem thêm {0} ảnh', openImage: 'Phóng to: {0}',
+  cropArea: 'Vùng cắt — kéo hoặc dùng phím mũi tên để di chuyển ảnh, +/− để phóng to', cropZoom: 'Thu phóng', cropRotate: 'Góc xoay',
+  map: 'Bản đồ', mapRole: 'bản đồ', mapHelp: 'Kéo để di chuyển, cuộn chuột hoặc +/− để phóng to, mũi tên để di chuyển', myLocation: 'Vị trí của tôi', resetView: 'Về vị trí ban đầu',
+  clusterN: '{0} điểm — bấm để phóng to', locationError: 'Không lấy được vị trí',
 }
 export type UiMessages = { [K in keyof typeof vi]: string }
 
@@ -109,6 +118,14 @@ const en: UiMessages = {
   validating: 'Checking…', submitFailed: 'Could not submit. Please try again.', addItem: 'Add {0}', moveUp: 'Move {0} up', moveDown: 'Move {0} down', removeEntry: 'Remove {0}',
   draftRestored: 'Draft from {0} restored', draftDiscard: 'Discard draft', draftSaved: 'Draft saved {0}', stepOf: 'Step {0} of {1}', moreOptions: 'More options', perPage: '{0} / page', rowsPerPage: 'Rows per page', stepDone: 'completed', stepError: 'has errors', stepCurrent: 'current step', optional: 'Optional', draftDiscarded: 'Draft discarded', next: 'Continue', prev: 'Back', finish: 'Finish',
   unitBillion: 'B', unitMillion: 'M', unitThousand: 'K',
+  play: 'Play', pause: 'Pause', mute: 'Mute', unmute: 'Unmute', volume: 'Volume', fullscreen: 'Full screen', exitFullscreen: 'Exit full screen',
+  pip: 'Picture in picture', captions: 'Captions', captionsOff: 'Captions off', speed: 'Playback speed', speedNormal: 'Normal', seek: 'Seek', videoPlayer: 'Video player',
+  videoError: 'This video cannot be played', timeOf: '{0} / {1}',
+  zoomIn: 'Zoom in', zoomOut: 'Zoom out', zoomReset: 'Fit', rotateLeft: 'Rotate left', rotateRight: 'Rotate right', flip: 'Flip horizontally', download: 'Download',
+  prevImage: 'Previous image', nextImage: 'Next image', imageOf: 'Image {0} of {1}', imageError: 'Image failed to load', imageViewer: 'Image viewer', moreImages: 'View {0} more images', openImage: 'Enlarge: {0}',
+  cropArea: 'Crop area — drag or use arrow keys to move the image, +/− to zoom', cropZoom: 'Zoom', cropRotate: 'Rotation',
+  map: 'Map', mapRole: 'map', mapHelp: 'Drag to pan, scroll or +/− to zoom, arrow keys to move', myLocation: 'My location', resetView: 'Reset view',
+  clusterN: '{0} places — click to zoom in', locationError: 'Could not get your location',
 }
 
 export const UI_MESSAGES: Record<string, UiMessages> = { 'vi-VN': vi, 'en-US': en }

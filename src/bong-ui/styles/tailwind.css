@@ -168,3 +168,8 @@
   scrollbar-width: thin;
   scrollbar-color: #c7c7c7 transparent;
 }
+
+/* BongMap: đảo màu tile ở theme tối cho dịu mắt (tắt bằng darkTiles={false}) */
+[data-bong-theme='dark'] [data-bong-map-tiles] {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.55);
+}
