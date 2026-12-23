@@ -11,6 +11,7 @@ import * as I from './demos/inputs'
 import * as LY from './demos/layout'
 import * as M from './demos/misc'
 import * as MD from './demos/media'
+import * as MO from './demos/more'
 import * as S from './demos/start'
 
 type Demo = ComponentType<{ go: (k: string) => void }>
@@ -30,6 +31,9 @@ const DEMOS: Record<string, Demo> = {
   tag: D.TagDemo, avatar: D.AvatarDemo, tree: D.TreeDemo, sortable: D.SortableDemo,
   tabs: M.TabsDemo, breadcrumb: M.BreadcrumbDemo, accordion: M.AccordionDemo, messagebar: M.MessageBarDemo, toast: M.ToastDemo,
   progress: M.ProgressDemo, spinner: M.SpinnerDemo, skeleton: M.SkeletonDemo, dialog: M.DialogDemo, drawer: M.DrawerDemo,
+  calendar: MO.CalendarDemo, datetimepicker: MO.DateTimePickerDemo, persona: MO.PersonaDemo, descriptions: MO.DescriptionsDemo, timeline: MO.TimelineDemo, 'inline-edit': MO.InlineEditDemo, 'context-menu': MO.ContextMenuDemo,
+  transfer: MO.TransferDemo, carousel: MO.CarouselDemo, anchor: MO.AnchorDemo, gauge: MO.GaugeDemo, sparkline: MO.SparklineDemo, 'code-block': MO.CodeBlockDemo, link: MO.LinkDemo,
+  qrcode: MO.QRCodeDemo, signature: MO.SignatureDemo, watermark: MO.WatermarkDemo, backtop: MO.BackTopDemo, 'virtual-list': MO.VirtualListDemo,
   image: MD.ImageDemo, 'image-cropper': MD.ImageCropperDemo, video: MD.VideoDemo, map: MD.MapDemo,
   tooltip: M.TooltipDemo, tour: M.TourDemo, card: M.CardDemo, divider: M.DividerDemo,
   'layout-system': LY.LayoutSystemDemo, stack: LY.StackDemo, grid: LY.GridDemo, container: LY.ContainerDemo,

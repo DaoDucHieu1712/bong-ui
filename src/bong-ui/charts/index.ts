@@ -4,3 +4,5 @@ export { BongBarChart, type BarChartProps, type ReferenceLine } from './BarChart
 export { BongLineChart, type LineChartProps } from './LineChart'
 export { BongDonutChart, type DonutChartProps, type DonutDatum } from './DonutChart'
 export { BongHeatmap, type HeatmapProps } from './Heatmap'
+export { BongGauge, type GaugeProps, type GaugeBand } from './Gauge'
+export { BongSparkline, type SparklineProps } from './Sparkline'

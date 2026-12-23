@@ -9,6 +9,8 @@ export interface LineChartProps {
   series: ChartSeries[]
   /** Tô vùng dưới đường (1 chuỗi, hoặc xếp chồng nhẹ) */
   area?: boolean
+  /** Xếp chồng các chuỗi (vùng chồng lên nhau, đỉnh = tổng). Tự bật area */
+  stacked?: boolean
   /** Trục giá trị bắt đầu từ 0 (mặc định: có khi area) */
   includeZero?: boolean
   height?: number
@@ -23,14 +25,23 @@ export interface LineChartProps {
 }
 
 /** Biểu đồ đường / vùng: xu hướng theo thời gian. Hover / ← → để xem giá trị từng mốc */
-export function BongLineChart({ categories, series, area, includeZero, height = 280, format, axisFormat, reference, title, description, summary, className }: LineChartProps) {
+export function BongLineChart({ categories, series, area: areaProp, stacked, includeZero, height = 280, format, axisFormat, reference, title, description, summary, className }: LineChartProps) {
   const { locale } = useBong()
   const fmt = format ?? ((v: number) => v.toLocaleString(locale))
   const [hidden, toggle] = useHidden()
   const [active, setActive] = useState<number | null>(null)
   const [tip, setTip] = useState<ChartTooltip | null>(null)
   const all = series.map((s, i) => ({ ...s, color: s.color ?? seriesColor(i) }))
-  const vis = all.filter((s) => !hidden.has(s.key))
+  const area = areaProp || stacked
+  const visRaw = all.filter((s) => !hidden.has(s.key))
+  // xếp chồng: values = tổng dồn, base = đáy của lớp
+  const vis = stacked
+    ? visRaw.map((s, k) => {
+        const values = categories.map((_, i) => visRaw.slice(0, k + 1).reduce((a, x) => a + (x.values[i] ?? 0), 0))
+        const base = categories.map((_, i) => visRaw.slice(0, k).reduce((a, x) => a + (x.values[i] ?? 0), 0))
+        return { ...s, raw: s.values, values: values as (number | null)[], base }
+      })
+    : visRaw.map((s) => ({ ...s, raw: s.values, base: null as number[] | null }))
   const nums = vis.flatMap((s) => s.values.filter((v): v is number => v !== null))
   let lo = Math.min(...nums, reference?.value ?? Infinity)
   let hi = Math.max(...nums, reference?.value ?? -Infinity)
@@ -67,9 +78,10 @@ export function BongLineChart({ categories, series, area, includeZero, height = 
         const show = (i: number) => {
           setActive(i)
           const rows = vis
-            .map((s) => ({ color: s.color, name: s.name, value: s.values[i], v: s.values[i] ?? -Infinity }))
+            .map((s) => ({ color: s.color, name: s.name, value: s.raw[i], v: stacked ? -vis.indexOf(s) : s.raw[i] ?? -Infinity }))
             .sort((a, b) => b.v - a.v)
             .map((r) => ({ color: r.color, name: r.name, value: r.value === null || r.value === undefined ? '—' : fmt(r.value) }))
+          if (stacked && vis.length > 1) rows.push({ color: undefined as unknown as string, name: 'Σ', value: fmt(vis[vis.length - 1].values[i] ?? 0) })
           setTip({ x: x(i), y: m.top, title: categories[i], rows })
         }
         const onKey = (e: KeyboardEvent<SVGSVGElement>) => {
@@ -132,6 +144,11 @@ export function BongLineChart({ categories, series, area, includeZero, height = 
                 const first = pts.findIndex(Boolean)
                 const last = pts.length - 1 - [...pts].reverse().findIndex(Boolean)
                 if (first < 0) return null
+                if (s.base) {
+                  const top = s.values.map((v, i) => `${i ? 'L' : 'M'}${x(i)},${y(v ?? 0)}`).join('')
+                  const bottom = s.base.map((v, i) => [i, v] as const).reverse().map(([i, v]) => `L${x(i)},${y(v)}`).join('')
+                  return <path key={s.key + 'a'} d={top + bottom + 'Z'} fill={s.color} opacity={0.32} pointerEvents="none" />
+                }
                 const d = `${path(s.values)}L${x(last)},${y(Math.max(ticks[0], 0))}L${x(first)},${y(Math.max(ticks[0], 0))}Z`
                 return <path key={s.key + 'a'} d={d} fill={s.color} opacity={vis.length > 1 ? 0.08 : 0.14} pointerEvents="none" />
               })}

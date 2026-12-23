@@ -1,7 +1,7 @@
 # BongUI — React 19 + Tailwind CSS v4 trên nền shadcn/ui (Base UI)
 
 Bộ control phong cách **Outlook / Microsoft Fluent 2** cho ứng dụng nghiệp vụ nhiều form và báo cáo.
-Hơn 85 component, 90 icon: bộ nhập liệu đầy đủ + BongForm (schema, kiểm tra hợp lệ, wizard, tự lưu nháp), hệ layout, `BongDataGrid` (134 chức năng), biểu đồ, component nghiệp vụ (ma trận rủi ro, KPI, pivot, Gantt, Kanban, bình luận @nhắc tên, lịch sử thay đổi), đa phương tiện (ảnh, cắt / nén ảnh, video, bản đồ). Theme sáng / tối / tương phản cao, tiếng Việt / tiếng Anh, RTL, mật độ gọn. Phần nền là **shadcn/ui bản Base UI** với style “fluent” (`src/components/ui`), phân phối qua **shadcn registry `@bong`**. Có thư viện .NET đi kèm (`server/`).
+Hơn 100 component, 99 icon: bộ nhập liệu đầy đủ + BongForm (schema, kiểm tra hợp lệ, wizard, tự lưu nháp), hệ layout, `BongDataGrid` (134 chức năng), biểu đồ, component nghiệp vụ (ma trận rủi ro, KPI, pivot, Gantt, Kanban, bình luận @nhắc tên, lịch sử thay đổi), đa phương tiện (ảnh, cắt / nén ảnh, video, bản đồ). Theme sáng / tối / tương phản cao, tiếng Việt / tiếng Anh, RTL, mật độ gọn. Phần nền là **shadcn/ui bản Base UI** với style “fluent” (`src/components/ui`), phân phối qua **shadcn registry `@bong`**. Có thư viện .NET đi kèm (`server/`).
 
 ```
 npm install
@@ -90,6 +90,29 @@ Mã được chép vào dự án — sửa trực tiếp như mọi component sh
 ## Component bổ sung
 
 `BongStepper` · `BongPopover` · `BongCommandPalette` (Ctrl + K) · `BongPeoplePicker` · `BongEmptyState` · `BongNotificationCenter` · `BongFilePreview` (ảnh / PDF / CSV) · `BongRichText` (đầu ra qua `sanitizeHtml` allowlist) · `BongSplitButton` · `BongToggleButton`. BongForm thêm `steps` (wizard, kiểm tra theo bước) và `draftKey` (tự lưu nháp, không lưu mật khẩu / OTP / file).
+
+## Bổ sung
+
+Tất cả không dùng thêm thư viện ngoài.
+
+- `BongCalendar`: lịch tháng / tuần / ngày / lịch trình kiểu Outlook. Kéo để tạo, kéo thả để dời, kéo cạnh dưới để đổi giờ.
+- `BongDateTimePicker`: chọn ngày và giờ trong một ô.
+- `BongPersona`, `BongHoverCard`, `BongPersonCard`: hiển thị người và thẻ thông tin khi rê chuột.
+- `BongDescriptions`: danh sách nhãn – giá trị cho màn chi tiết.
+- `BongTimeline`: dòng thời gian dọc.
+- `BongInlineEdit`: sửa tại chỗ.
+- `BongContextMenu`: menu chuột phải, có menu con.
+- `BongTransfer`: hai danh sách chuyển qua lại.
+- `BongCarousel`: băng chuyền trang.
+- `BongAnchor`: mục lục bám theo vị trí cuộn.
+- `BongLineChart stacked`, `BongGauge`, `BongSparkline`: biểu đồ vùng xếp chồng, đồng hồ chỉ số, biểu đồ mini.
+- `BongCodeBlock`, `BongCopyButton`: khối mã tô màu và nút sao chép.
+- `BongLink`, `BongInfoTip`, `BongKbd`: liên kết, ⓘ giải thích, phím tắt.
+- `BongQRCode` + `encodeQr`: bộ mã hoá QR viết sẵn, đối chiếu khớp từng ô với thư viện `qrcode` của Python.
+- `BongSignaturePad`: ô ký tay, có chế độ gõ tên.
+- `BongWatermark`: hình mờ tên người xem.
+- `BongBackTop`: nút lên đầu trang.
+- `BongVirtualList`: danh sách ảo, chạy mượt với 100.000 dòng.
 
 ## Đa phương tiện
 

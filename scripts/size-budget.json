@@ -1,11 +1,11 @@
 {
-  "Button (lõi + tailwind-merge)": 26462,
-  "Form (BongForm + rules)": 123923,
-  "DataGrid": 233177,
-  "Biểu đồ (4 loại)": 34653,
-  "Nghiệp vụ (ma trận, pivot, gantt, kanban)": 118710,
-  "Đa phương tiện (ảnh, cắt ảnh, video, bản đồ)": 75694,
-  "Toàn bộ thư viện": 333404,
-  "bong-ui.css": 36481,
-  "bong-ui-core.css": 35046
+  "Button (lõi + tailwind-merge)": 29719,
+  "Form (BongForm + rules)": 128038,
+  "DataGrid": 237236,
+  "Biểu đồ (4 loại)": 38244,
+  "Nghiệp vụ (ma trận, pivot, gantt, kanban)": 122114,
+  "Đa phương tiện (ảnh, cắt ảnh, video, bản đồ)": 77106,
+  "Toàn bộ thư viện": 397806,
+  "bong-ui.css": 40625,
+  "bong-ui-core.css": 39200
 }

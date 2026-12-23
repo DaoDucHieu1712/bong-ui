@@ -173,3 +173,20 @@
 [data-bong-theme='dark'] [data-bong-map-tiles] {
   filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.55);
 }
+
+/* BongCodeBlock: màu tô cú pháp theo theme (đạt tương phản 4.5:1 trên nền surface-2) */
+:root {
+  --bong-code-kw: #7c3aed;
+  --bong-code-str: #0a7a3d;
+  --bong-code-num: #a14e00;
+  --bong-code-fn: #0b5cad;
+  --bong-code-attr: #9a3412;
+}
+[data-bong-theme='dark'],
+[data-bong-theme='high-contrast'] {
+  --bong-code-kw: #c4a1ff;
+  --bong-code-str: #7ee2a8;
+  --bong-code-num: #ffb86b;
+  --bong-code-fn: #7cc0ff;
+  --bong-code-attr: #ffab91;
+}

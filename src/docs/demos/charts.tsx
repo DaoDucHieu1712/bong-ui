@@ -62,6 +62,20 @@ export function LineChartDemo() {
       <DocExample title="Vùng (area) — tổn thất luỹ kế" padded code={'<BongLineChart area series={[cum]} format={readableVND} />'}>
         <BongLineChart title="Tổn thất luỹ kế" categories={MONTHS} area series={[{ key: 'c', name: 'Luỹ kế', values: [0.4, 0.9, 1.1, 1.9, 2.4, 2.6, 3.5, 4.1, 4.3, 5.2, 5.6, 6.1].map((x) => x * 1e9) }]} format={tỷ} axisFormat={tỷ} height={240} />
       </DocExample>
+      <DocExample id="line-stacked" title="Vùng xếp chồng (stacked)" desc="Đỉnh mỗi lớp là tổng dồn; tooltip hiện giá trị từng chuỗi và tổng Σ." padded code={'<BongLineChart stacked categories={months} series={[web, mobile, store]} />'}>
+        <BongLineChart
+          title="Lượt truy cập theo kênh"
+          description="nghìn lượt, 2026"
+          categories={MONTHS}
+          stacked
+          height={260}
+          series={[
+            { key: 'web', name: 'Web', values: [42, 45, 48, 47, 52, 58, 61, 60, 64, 70, 74, 80] },
+            { key: 'app', name: 'Ứng dụng', values: [30, 34, 36, 41, 45, 50, 56, 59, 63, 67, 72, 78] },
+            { key: 'store', name: 'Cửa hàng', values: [12, 12, 13, 12, 14, 15, 15, 16, 15, 17, 18, 19] },
+          ]}
+        />
+      </DocExample>
     </>
   )
 }

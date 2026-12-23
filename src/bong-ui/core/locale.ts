@@ -84,6 +84,19 @@ const vi = {
   cropArea: 'Vùng cắt — kéo hoặc dùng phím mũi tên để di chuyển ảnh, +/− để phóng to', cropZoom: 'Thu phóng', cropRotate: 'Góc xoay',
   map: 'Bản đồ', mapRole: 'bản đồ', mapHelp: 'Kéo để di chuyển, cuộn chuột hoặc +/− để phóng to, mũi tên để di chuyển', myLocation: 'Vị trí của tôi', resetView: 'Về vị trí ban đầu',
   clusterN: '{0} điểm — bấm để phóng to', locationError: 'Không lấy được vị trí',
+  // Lịch, ngày giờ, người, mô tả, sửa tại chỗ
+  today: 'Hôm nay', calendar: 'Lịch', calMonth: 'Tháng', calWeek: 'Tuần', calDay: 'Ngày', calAgenda: 'Lịch trình', calView: 'Chế độ xem',
+  allDay: 'Cả ngày', moreEvents: '+{0} khác', moreEventsLabel: 'Xem thêm {0} sự kiện ngày {1}', noEvents: 'Không có sự kiện', weekNum: 'Tuần {0}', eventsOn: '{0}: {1} sự kiện',
+  dateTimePlaceholder: 'Chọn ngày giờ', now: 'Bây giờ', time: 'Giờ',
+  sendEmail: 'Gửi email', startChat: 'Nhắn tin', call: 'Gọi', copy: 'Sao chép', copied: 'Đã sao chép',
+  edit: 'Sửa', saving: 'Đang lưu…', editEmpty: 'Bấm để nhập', editHint: 'Enter để lưu, Esc để huỷ', saveFailed: 'Không lưu được',
+  // Transfer, carousel, mục lục, mã, liên kết
+  transferSource: 'Danh sách', transferTarget: 'Đã chọn', moveRight: 'Chuyển mục đã chọn sang phải', moveLeft: 'Chuyển mục đã chọn sang trái', moveAllRight: 'Chuyển tất cả sang phải', moveAllLeft: 'Chuyển tất cả sang trái',
+  itemsCount: '{0} mục', itemsSelected: '{0}/{1} đã chọn',
+  carousel: 'Băng chuyền', slideOf: '{0} / {1}', prevSlide: 'Trang trước', nextSlide: 'Trang sau', goToSlide: 'Đến trang {0}', pauseAuto: 'Dừng tự chuyển', playAuto: 'Tự chuyển',
+  onThisPage: 'Trên trang này', copyCode: 'Sao chép mã', moreInfo: 'Thông tin thêm', newTab: '(mở tab mới)',
+  // QR, chữ ký, lên đầu trang, danh sách ảo
+  qrCode: 'Mã QR', signature: 'Chữ ký', signHere: 'Ký vào đây', signatureArea: 'Vùng ký — dùng chuột, bút hoặc ngón tay', undo: 'Hoàn tác', backTop: 'Lên đầu trang', listOf: 'Danh sách {0} mục', downloadPng: 'Tải PNG',
 }
 export type UiMessages = { [K in keyof typeof vi]: string }
 
@@ -126,6 +139,16 @@ const en: UiMessages = {
   cropArea: 'Crop area — drag or use arrow keys to move the image, +/− to zoom', cropZoom: 'Zoom', cropRotate: 'Rotation',
   map: 'Map', mapRole: 'map', mapHelp: 'Drag to pan, scroll or +/− to zoom, arrow keys to move', myLocation: 'My location', resetView: 'Reset view',
   clusterN: '{0} places — click to zoom in', locationError: 'Could not get your location',
+  today: 'Today', calendar: 'Calendar', calMonth: 'Month', calWeek: 'Week', calDay: 'Day', calAgenda: 'Agenda', calView: 'View',
+  allDay: 'All day', moreEvents: '+{0} more', moreEventsLabel: 'Show {0} more events on {1}', noEvents: 'No events', weekNum: 'Week {0}', eventsOn: '{0}: {1} events',
+  dateTimePlaceholder: 'Pick date and time', now: 'Now', time: 'Time',
+  sendEmail: 'Send email', startChat: 'Chat', call: 'Call', copy: 'Copy', copied: 'Copied',
+  edit: 'Edit', saving: 'Saving…', editEmpty: 'Click to add', editHint: 'Enter to save, Esc to cancel', saveFailed: 'Could not save',
+  transferSource: 'Available', transferTarget: 'Selected', moveRight: 'Move selected right', moveLeft: 'Move selected left', moveAllRight: 'Move all right', moveAllLeft: 'Move all left',
+  itemsCount: '{0} items', itemsSelected: '{0}/{1} selected',
+  carousel: 'Carousel', slideOf: '{0} / {1}', prevSlide: 'Previous slide', nextSlide: 'Next slide', goToSlide: 'Go to slide {0}', pauseAuto: 'Pause autoplay', playAuto: 'Autoplay',
+  onThisPage: 'On this page', copyCode: 'Copy code', moreInfo: 'More information', newTab: '(opens in new tab)',
+  qrCode: 'QR code', signature: 'Signature', signHere: 'Sign here', signatureArea: 'Signature pad — use mouse, pen or finger', undo: 'Undo', backTop: 'Back to top', listOf: 'List of {0} items', downloadPng: 'Download PNG',
 }
 
 export const UI_MESSAGES: Record<string, UiMessages> = { 'vi-VN': vi, 'en-US': en }
