@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "portal",
+  "title": "Portal container",
+  "description": "Context nơi gắn popup (BongProvider scope=\"local\")",
+  "files": [
+    {
+      "path": "src/lib/portal.ts",
+      "content": "import { createContext, useContext } from 'react'\n\n/**\n * Nơi gắn popup / hộp thoại của component shadcn (Base UI Portal `container`).\n * Mặc định null → document.body. BongProvider scope=\"local\" đặt giá trị này để popup nằm trong vùng theme cục bộ.\n * (Bản vá nhỏ của BongUI trên shadcn — scripts/shadcn-sync.mjs tự chèn container={usePortalContainer()} vào các Portal.)\n */\nexport const PortalContainerContext = createContext<HTMLElement | null>(null)\nexport const usePortalContainer = () => useContext(PortalContainerContext) ?? undefined\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

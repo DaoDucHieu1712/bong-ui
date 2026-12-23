@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "utils",
+  "title": "cn()",
+  "description": "cn() với tailwind-merge biết token của BongUI (text-300, shadow-16, h-ctl-md…)",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.3"
+  ],
+  "files": [
+    {
+      "path": "src/lib/utils.ts",
+      "content": "import { clsx, type ClassValue } from 'clsx'\nimport { extendTailwindMerge } from 'tailwind-merge'\n\n// tailwind-merge biết thêm các token riêng của BongUI (cỡ chữ 100–700, bóng Fluent, chiều cao control)\n// để `cn('text-300', 'text-400')` hay `cn('shadow-4', 'shadow-16')` gộp đúng.\nconst twMerge = extendTailwindMerge({\n  extend: {\n    theme: {\n      text: ['100', '200', '300', '400', '500', '600', '700'],\n      shadow: ['2', '4', '8', '16', '28', '64'],\n      ease: ['fluent', 'decel', 'accel'],\n      spacing: ['ctl-sm', 'ctl-md', 'ctl-lg'],\n    },\n    classGroups: {\n      'outline-style': ['ring-fluent'],\n    },\n  },\n})\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}
