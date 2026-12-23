@@ -1055,7 +1055,7 @@ export const PAGES: DocPage[] = [
   {
     key: 'image', title: 'Image', component: 'BongImage', group: 'media', icon: 'image', keywords: 'anh hinh lightbox gallery xem anh preview lazy',
     description: 'Ảnh có giữ chỗ theo tỷ lệ, tải lười, khung chờ, xử lý ảnh lỗi (thử lại / ảnh thay thế), chú thích và xem phóng to toàn màn hình. Kèm BongImageGroup (xem chung nhiều ảnh), BongImageGallery (lưới ảnh có “+n”) và BongImageViewer (dùng riêng).',
-    whenToUse: ['Ảnh hiện trường, chứng từ, ảnh hồ sơ đính kèm', 'Luôn đặt ratio (hoặc width + height) để trang không bị nhảy khi ảnh tải', 'preview cho ảnh cần xem chi tiết; preview={{ src }} để mở ảnh gốc độ phân giải cao'],
+    whenToUse: ['Ảnh bài viết, ảnh sản phẩm, album, ảnh đính kèm', 'Luôn đặt ratio (hoặc width + height) để trang không bị nhảy khi ảnh tải', 'preview cho ảnh cần xem chi tiết; preview={{ src }} để mở ảnh gốc độ phân giải cao'],
     dont: ['Bỏ trống alt cho ảnh mang thông tin — chỉ dùng alt="" cho ảnh trang trí', 'Icon / logo nhỏ — dùng BongIcon hoặc thẻ img thường'],
     a11y: ['Ảnh lỗi có role="img" với nhãn “… — Không tải được ảnh”', 'Trình xem: focus bị giữ trong hộp thoại, Esc đóng và trả focus; ← → chuyển ảnh, + − phóng, 0 vừa khung, R xoay', 'Dải thumbnail là tablist, ← → để chuyển'],
     props: [
@@ -1077,7 +1077,7 @@ export const PAGES: DocPage[] = [
   {
     key: 'image-cropper', title: 'Cắt & nén ảnh', component: 'BongImageCropper', group: 'media', icon: 'crop', keywords: 'crop cat anh xoay nen compress resize avatar upload canvas',
     description: 'Xử lý ảnh phía trình duyệt, không thư viện ngoài: BongImageCropper để cắt / xoay / lật (khung chữ nhật hoặc tròn), compressImage để thu nhỏ và nén trước khi tải lên, cùng cropImage, readImageInfo, loadImage.',
-    whenToUse: ['Ảnh đại diện, ảnh bìa, ảnh CCCD cần đúng tỷ lệ', 'Nén ảnh chụp điện thoại trước khi tải lên để tiết kiệm băng thông và dung lượng lưu trữ'],
+    whenToUse: ['Ảnh đại diện, ảnh bìa cần đúng tỷ lệ', 'Nén ảnh chụp điện thoại trước khi tải lên để tiết kiệm băng thông và dung lượng lưu trữ'],
     dont: ['Chỉnh sửa ảnh chuyên sâu (lớp, bộ lọc) — dùng công cụ chuyên dụng', 'Ảnh khác domain không bật CORS — canvas bị khoá, không xuất được'],
     a11y: ['Vùng cắt focus được: mũi tên di chuyển (Shift = bước lớn), + − phóng, R / Shift+R xoay, 0 đặt lại', 'Thanh phóng và góc xoay là slider có nhãn'],
     props: [
@@ -1093,7 +1093,7 @@ export const PAGES: DocPage[] = [
   {
     key: 'video', title: 'Video', component: 'BongVideo', group: 'media', icon: 'video', keywords: 'video player phat youtube vimeo phu de subtitle',
     description: 'Trình phát video HTML5 với thanh điều khiển kiểu Fluent: tua có thời gian + chương khi rê chuột, âm lượng, tốc độ, phụ đề, hình trong hình, toàn màn hình, nhớ vị trí đang xem. Link YouTube / Vimeo được nhúng với ảnh bìa, bấm mới tải.',
-    whenToUse: ['Video đào tạo, hướng dẫn nghiệp vụ, ghi hình hiện trường', 'tracks cho phụ đề WebVTT; chapters cho video dài'],
+    whenToUse: ['Video hướng dẫn, giới thiệu, bài học', 'tracks cho phụ đề WebVTT; chapters cho video dài'],
     dont: ['Video tự phát có tiếng — trình duyệt chặn; chỉ autoPlay kèm muted', 'Ảnh động trang trí lặp lại — cân nhắc người dùng giảm chuyển động'],
     a11y: ['Space / K phát-dừng · ← → 5 giây · J L 10 giây · ↑ ↓ âm lượng · M tắt tiếng · F toàn màn hình · C phụ đề · 0–9 nhảy tới %', 'Thanh tua là role="slider" với aria-valuetext “0:12 / 1:30”', 'Menu tốc độ / phụ đề dùng menuitemradio, ↑ ↓ di chuyển, Esc đóng'],
     props: [
@@ -1116,7 +1116,7 @@ export const PAGES: DocPage[] = [
   {
     key: 'map', title: 'Map', component: 'BongMap', group: 'media', icon: 'map', keywords: 'ban do map marker ghim osm toa do chi nhanh cluster',
     description: 'Bản đồ tile (OpenStreetMap hoặc nguồn tile tuỳ chọn), không cần thư viện ngoài: kéo / cuộn / chụm để phóng, ghim có màu + popup, gom cụm, vẽ vòng tròn – vùng – tuyến, vị trí của tôi, thước tỷ lệ. Theme tối tự đảo màu tile.',
-    whenToUse: ['Mạng lưới chi nhánh / ATM, vị trí sự cố, vùng ảnh hưởng', 'cluster khi > 50 điểm', 'Môi trường nội bộ không ra Internet: tự host tile và truyền tileUrl'],
+    whenToUse: ['Danh sách địa điểm, cửa hàng, khu vực phục vụ', 'cluster khi > 50 điểm', 'Môi trường nội bộ không ra Internet: tự host tile và truyền tileUrl'],
     dont: ['Chỉ đường, tìm địa chỉ, bản đồ 3D — dùng dịch vụ bản đồ chuyên dụng', 'Dùng tile OpenStreetMap cho ứng dụng tải lớn — xem chính sách sử dụng tile của OSM, nên tự host hoặc dùng nhà cung cấp tile'],
     a11y: ['Vùng bản đồ focus được: mũi tên di chuyển, + − phóng', 'Mỗi ghim là nút có nhãn, Tab để duyệt, Enter mở popup, Esc đóng và trả focus về ghim', 'Cụm đọc số điểm và tên vài điểm đầu'],
     props: [

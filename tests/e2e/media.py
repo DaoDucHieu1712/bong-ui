@@ -32,7 +32,7 @@ async def main():
         # ── Image
         await go('image')
         st = pg.locator('#image-states')
-        ok('ảnh lỗi có nhãn', await st.get_by_role('img', name='Ảnh hồ sơ — Không tải được ảnh').count() == 1)
+        ok('ảnh lỗi có nhãn', await st.get_by_role('img', name='Ảnh đại diện — Không tải được ảnh').count() == 1)
         ok('ảnh lỗi có nút Thử lại', await st.get_by_role('button', name='Thử lại').count() == 1)
         fb = await st.locator('img[alt="Ảnh có ảnh thay thế"]').evaluate('e => e.naturalWidth > 0')
         ok('fallback URL thay ảnh lỗi', fb)
@@ -99,7 +99,7 @@ async def main():
         # ── Video
         await go('video')
         vd = pg.locator('#video-basic')
-        reg = vd.get_by_role('region', name='Hướng dẫn báo cáo sự cố')
+        reg = vd.get_by_role('region', name='Video mẫu')
         await reg.get_by_role('button', name='Phát').first.click()
         await pg.wait_for_timeout(1200)
         ok('video đang phát', not await pg.evaluate("document.querySelector('#video-basic video').paused"))
@@ -136,17 +136,17 @@ async def main():
 
         # ── Map
         await go('map')
-        mp = pg.locator('#map-branches')
-        ok('vùng bản đồ có nhãn', await mp.get_by_role('region', name='Chi nhánh Hà Nội theo mức rủi ro').count() == 1)
-        ok('9 ghim chi nhánh', await mp.locator('[data-marker-id]').count() == 9)
-        ok('popup ghim đang chọn', 'CN Long Biên' in await mp.get_by_role('dialog').inner_text())
-        await mp.get_by_role('button', name='9 CN Cầu Giấy — rủi ro cao').click()
+        mp = pg.locator('#map-places')
+        ok('vùng bản đồ có nhãn', await mp.get_by_role('region', name='Địa điểm ở Hà Nội').count() == 1)
+        ok('8 ghim địa điểm', await mp.locator('[data-marker-id]').count() == 8)
+        ok('popup ghim đang chọn', 'Hồ Hoàn Kiếm' in await mp.get_by_role('dialog').inner_text())
+        await mp.get_by_role('button', name='2 Văn Miếu – Quốc Tử Giám').click()
         await pg.wait_for_timeout(400)
-        ok('chọn ghim khác → popup đổi', 'CN Cầu Giấy' in await mp.get_by_role('dialog').inner_text())
+        ok('chọn ghim khác → popup đổi', 'Văn Miếu' in await mp.get_by_role('dialog').inner_text())
         await mp.get_by_role('dialog').get_by_role('button', name='Đóng').focus()
         await pg.keyboard.press('Escape')
         await pg.wait_for_timeout(200)
-        ok('Esc đóng popup, focus về ghim', await mp.get_by_role('dialog').count() == 0 and await pg.evaluate("document.activeElement.dataset.markerId") == 'cg')
+        ok('Esc đóng popup, focus về ghim', await mp.get_by_role('dialog').count() == 0 and await pg.evaluate("document.activeElement.dataset.markerId") == 'vm')
 
         cl = pg.locator('#map-cluster')
         await cl.scroll_into_view_if_needed()

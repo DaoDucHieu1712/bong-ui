@@ -248,7 +248,7 @@ export interface ImageGalleryProps {
   className?: string
 }
 
-/** Lưới ảnh bấm để xem phóng to, có “+n ảnh” khi nhiều. Dùng cho ảnh hiện trường, chứng từ, hồ sơ… */
+/** Lưới ảnh bấm để xem phóng to, có “+n ảnh” khi nhiều. Dùng cho album, ảnh sản phẩm, ảnh đính kèm… */
 export function BongImageGallery({ images, columns = 3, ratio = 4 / 3, layout = 'grid', max, gap = 'small', radius = 'medium', download, className }: ImageGalleryProps) {
   const t = useT()
   const [index, setIndex] = useState<number | null>(null)
